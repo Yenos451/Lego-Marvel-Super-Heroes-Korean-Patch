@@ -19,6 +19,7 @@ namespace LmshPatcher
         public byte[] OriginalFt2Bytes;
         public string OutputFt2Path;
         public string PreviewPngPath;
+        public string FontFilePath;
         public string FontFamilyName = "Noto Sans KR";
         public int AtlasSize = 4096;          // 4096 or 2048
         public float LineHeight = 76f;        // 76 (multiple of 4) for 4096, 40 for 2048
@@ -195,12 +196,34 @@ namespace LmshPatcher
             double strokeWidth = opt.LineHeight * opt.OutlineRatio; // half goes outside, half covered by white fill
             double topMargin = opt.LineHeight * 0.14;
 
+            System.Windows.Media.FontFamily wpfFontFamily;
+            if (!string.IsNullOrWhiteSpace(opt.FontFilePath) && File.Exists(opt.FontFilePath))
+            {
+                string fullFontPath = Path.GetFullPath(opt.FontFilePath);
+                string fontDir = Path.GetDirectoryName(fullFontPath);
+                if (!fontDir.EndsWith("\\")) fontDir += "\\";
+                var baseUri = new Uri(fontDir, UriKind.Absolute);
+                wpfFontFamily = new System.Windows.Media.FontFamily(baseUri, "./#" + opt.FontFamilyName);
+                if (opt.Log != null)
+                    opt.Log("[Ft2Builder] 내장 폰트 파일 로드: " + Path.GetFileName(fullFontPath));
+            }
+            else
+            {
+                wpfFontFamily = new System.Windows.Media.FontFamily(opt.FontFamilyName);
+            }
+
             var typeface = new Typeface(
-                new System.Windows.Media.FontFamily(opt.FontFamilyName),
+                wpfFontFamily,
                 FontStyles.Normal,
                 FontWeights.Black,
                 FontStretches.Normal
             );
+
+            GlyphTypeface verifyGt;
+            if (!typeface.TryGetGlyphTypeface(out verifyGt))
+                throw new Exception("폰트 로드에 실패했습니다: " + (opt.FontFilePath ?? opt.FontFamilyName));
+            if (opt.Log != null)
+                opt.Log(string.Format("[Ft2Builder] 활성 폰트 확인: {0} ({1})", verifyGt.Weight, verifyGt.FontUri.LocalPath));
 
             var blackPen = new System.Windows.Media.Pen(System.Windows.Media.Brushes.Black, strokeWidth);
             blackPen.LineJoin = PenLineJoin.Round;

@@ -69,6 +69,7 @@ namespace LmshPatcher
         Button btnSaveApply;
         Button btnGlossary;
         Button btnPaths;
+        Button btnLicense;
 
         DataGridView grid;
         Label lblCurrentMeta;
@@ -229,9 +230,18 @@ namespace LmshPatcher
                 Text = "게임/데이터 폴더 설정",
                 Padding = new Padding(14, 5, 14, 5),
                 MinimumSize = new Size(0, 32),
-                Margin = new Padding(0, 0, 12, 0)
+                Margin = new Padding(0, 0, 8, 0)
             };
             btnPaths.Click += (s, e) => ConfigurePaths();
+
+            btnLicense = new Button
+            {
+                Text = "라이선스",
+                Padding = new Padding(12, 5, 12, 5),
+                MinimumSize = new Size(0, 32),
+                Margin = new Padding(0, 0, 12, 0)
+            };
+            btnLicense.Click += (s, e) => ThemeHelper.ShowLicenseDialog(this, theme);
 
             lblNotice = new Label
             {
@@ -245,6 +255,7 @@ namespace LmshPatcher
             row2.Controls.Add(btnSaveApply);
             row2.Controls.Add(btnGlossary);
             row2.Controls.Add(btnPaths);
+            row2.Controls.Add(btnLicense);
             row2.Controls.Add(lblNotice);
 
             topStack.Controls.Add(row1, 0, 0);
@@ -430,6 +441,7 @@ namespace LmshPatcher
             ThemeHelper.StylePrimaryButton(btnSaveApply, theme.SuccessBg, Color.White);
             ThemeHelper.StyleSecondaryButton(btnGlossary, theme);
             ThemeHelper.StyleSecondaryButton(btnPaths, theme);
+            ThemeHelper.StyleSecondaryButton(btnLicense, theme);
             ThemeHelper.StyleSecondaryButton(btnPrev, theme);
             ThemeHelper.StyleSecondaryButton(btnNext, theme);
             ThemeHelper.StyleSecondaryButton(btnRevertRow, theme);
@@ -1042,11 +1054,14 @@ namespace LmshPatcher
                     ? TextPatcher.LoadTsvTranslations(Path.Combine(dataDir, "credits_titles.tsv"))
                     : EmbeddedAssets.LoadEmbeddedCredits();
                 int embDllLen = EmbeddedAssets.HasEmbeddedProxyDll() ? EmbeddedAssets.GetEmbeddedProxyDll().Length : 0;
+                int embFontLen = EmbeddedAssets.HasEmbeddedFont() ? EmbeddedAssets.GetEmbeddedFontBytes().Length : 0;
+                string embOfl = EmbeddedAssets.GetEmbeddedFontLicense();
+                int embOflLen = string.IsNullOrEmpty(embOfl) ? 0 : embOfl.Length;
                 string report = string.Format(
-                    "App=LMSH_Translation_Editor\r\nVersion={0}\r\nConfig={1}\r\nSystemDarkMode={2}\r\nGameDir={3}\r\nDataDir={4}\r\nOrigCsvEntries={5}\r\nTsvEntries={6}\r\nCreditEntries={7}\r\nEmbeddedProxyDllBytes={8}\r\n",
-                    PatchService.AppVersion, PatchService.BuildConfigLabel, ThemeHelper.IsSystemDarkMode(), gameDir, dataDir, origCount, tsvMap.Count, crMap != null ? crMap.Count : 0, embDllLen);
+                    "App=LMSH_Translation_Editor\r\nVersion={0}\r\nConfig={1}\r\nSystemDarkMode={2}\r\nGameDir={3}\r\nDataDir={4}\r\nOrigCsvEntries={5}\r\nTsvEntries={6}\r\nCreditEntries={7}\r\nEmbeddedProxyDllBytes={8}\r\nEmbeddedFontBytes={9}\r\nEmbeddedOflLicenseChars={10}\r\n",
+                    PatchService.AppVersion, PatchService.BuildConfigLabel, ThemeHelper.IsSystemDarkMode(), gameDir, dataDir, origCount, tsvMap.Count, crMap != null ? crMap.Count : 0, embDllLen, embFontLen, embOflLen);
                 if (args.Length > 1) File.WriteAllText(args[1], report, Encoding.UTF8);
-                return (origCount > 3000 && tsvMap.Count == 3702 && crMap != null && crMap.Count > 100 && embDllLen > 10000) ? 0 : 2;
+                return (origCount > 3000 && tsvMap.Count == 3702 && crMap != null && crMap.Count > 100 && embDllLen > 10000 && embFontLen > 1000000 && embOflLen > 1000) ? 0 : 2;
             }
 
             Application.EnableVisualStyles();

@@ -9,6 +9,9 @@ namespace LmshPatcher
     public static class EmbeddedAssets
     {
         public const string ResProxyDll = "LMSH.XAPOFX1_5.dll";
+        public const string ResFontTtf = "LMSH.NotoSansKR-Black.ttf";
+        public const string ResFontLicense = "LMSH.OFL-NotoSansKR.txt";
+        public const string ResAppLicense = "LMSH.LICENSE.txt";
         public const string ResCredits = "LMSH.credits_titles.tsv";
         public const string ResGlossary = "LMSH.glossary.md";
         public const string ResTsvPrefix = "LMSH.tsv.";
@@ -21,8 +24,62 @@ namespace LmshPatcher
 
         public static byte[] GetEmbeddedProxyDll()
         {
+            return ReadResourceBytes(ResProxyDll);
+        }
+
+        public static bool HasEmbeddedFont()
+        {
             var asm = Assembly.GetExecutingAssembly();
-            using (var s = asm.GetManifestResourceStream(ResProxyDll))
+            return asm.GetManifestResourceInfo(ResFontTtf) != null;
+        }
+
+        public static byte[] GetEmbeddedFontBytes()
+        {
+            return ReadResourceBytes(ResFontTtf);
+        }
+
+        public static string EnsureEmbeddedFontOnDisk(string cacheDir)
+        {
+            byte[] fontBytes = GetEmbeddedFontBytes();
+            if (fontBytes == null || fontBytes.Length == 0) return null;
+
+            string fontDir = Path.Combine(cacheDir, "font");
+            Directory.CreateDirectory(fontDir);
+            string fontPath = Path.Combine(fontDir, "NotoSansKR-Black.ttf");
+
+            bool needWrite = !File.Exists(fontPath);
+            if (!needWrite)
+            {
+                try { needWrite = new FileInfo(fontPath).Length != fontBytes.Length; }
+                catch { needWrite = true; }
+            }
+            if (needWrite)
+                File.WriteAllBytes(fontPath, fontBytes);
+
+            string oflText = GetEmbeddedFontLicense();
+            if (!string.IsNullOrEmpty(oflText))
+            {
+                string oflPath = Path.Combine(fontDir, "OFL-NotoSansKR.txt");
+                if (!File.Exists(oflPath))
+                    File.WriteAllText(oflPath, oflText, new UTF8Encoding(false));
+            }
+            return fontPath;
+        }
+
+        public static string GetEmbeddedFontLicense()
+        {
+            return ReadResourceText(ResFontLicense);
+        }
+
+        public static string GetEmbeddedAppLicense()
+        {
+            return ReadResourceText(ResAppLicense);
+        }
+
+        static byte[] ReadResourceBytes(string resourceName)
+        {
+            var asm = Assembly.GetExecutingAssembly();
+            using (var s = asm.GetManifestResourceStream(resourceName))
             {
                 if (s == null) return null;
                 using (var ms = new MemoryStream())

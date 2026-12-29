@@ -247,5 +247,112 @@ namespace LmshPatcher
                 item.BackColor = p.StatusBg;
             }
         }
+
+        public static void ShowLicenseDialog(Form owner, ThemePalette p)
+        {
+            string oflText = EmbeddedAssets.GetEmbeddedFontLicense();
+            if (string.IsNullOrEmpty(oflText))
+                oflText = "Noto Sans KR — SIL Open Font License 1.1 (https://scripts.sil.org/OFL)";
+
+            string mplText = EmbeddedAssets.GetEmbeddedAppLicense();
+            if (string.IsNullOrEmpty(mplText))
+                mplText = "Mozilla Public License Version 2.0 (https://www.mozilla.org/en-US/MPL/2.0/)";
+
+            using (var dlg = new Form())
+            {
+                dlg.Text = "라이선스 정보 (MPL-2.0 · Noto Sans KR SIL OFL 1.1)";
+                dlg.StartPosition = FormStartPosition.CenterParent;
+                dlg.Font = new Font("맑은 고딕", 9.2f);
+                dlg.BackColor = p.WindowBg;
+                dlg.ForeColor = p.TextPrimary;
+                ApplyInitialWindowSize(dlg, 820, 620, 640, 480);
+                ApplyAppIcon(dlg);
+                dlg.HandleCreated += (s, e) => ApplyTitleBarTheme(dlg, p.IsDark);
+
+                var lblTop = new Label
+                {
+                    Dock = DockStyle.Top,
+                    AutoSize = false,
+                    Height = ScalePx(52),
+                    Padding = new Padding(14, 10, 14, 6),
+                    BackColor = p.HeaderBg,
+                    ForeColor = p.HeaderText,
+                    Font = new Font("맑은 고딕", 9.3f),
+                    Text = "본 프로그램 및 한국어 번역 데이터: MPL-2.0  |  내장 한글 폰트 (Noto Sans KR Black): SIL Open Font License 1.1"
+                };
+
+                var tabs = new TabControl { Dock = DockStyle.Fill, Padding = new Point(12, 6) };
+
+                var tabOfl = new TabPage("폰트 라이선스 — Noto Sans KR (SIL OFL 1.1)")
+                {
+                    BackColor = p.WindowBg,
+                    ForeColor = p.TextPrimary,
+                    Padding = new Padding(8)
+                };
+                var txtOfl = new TextBox
+                {
+                    Dock = DockStyle.Fill,
+                    Multiline = true,
+                    ReadOnly = true,
+                    ScrollBars = ScrollBars.Vertical,
+                    WordWrap = true,
+                    BorderStyle = BorderStyle.FixedSingle,
+                    Font = new Font("Consolas", 9.2f),
+                    BackColor = p.InputBg,
+                    ForeColor = p.TextPrimary,
+                    Text = oflText.Replace("\r\n", "\n").Replace("\n", "\r\n")
+                };
+                tabOfl.Controls.Add(txtOfl);
+
+                var tabMpl = new TabPage("프로젝트 라이선스 — MPL-2.0")
+                {
+                    BackColor = p.WindowBg,
+                    ForeColor = p.TextPrimary,
+                    Padding = new Padding(8)
+                };
+                var txtMpl = new TextBox
+                {
+                    Dock = DockStyle.Fill,
+                    Multiline = true,
+                    ReadOnly = true,
+                    ScrollBars = ScrollBars.Vertical,
+                    WordWrap = true,
+                    BorderStyle = BorderStyle.FixedSingle,
+                    Font = new Font("Consolas", 9.0f),
+                    BackColor = p.InputBg,
+                    ForeColor = p.TextPrimary,
+                    Text = mplText.Replace("\r\n", "\n").Replace("\n", "\r\n")
+                };
+                tabMpl.Controls.Add(txtMpl);
+
+                tabs.TabPages.Add(tabOfl);
+                tabs.TabPages.Add(tabMpl);
+
+                var pnlBottom = new FlowLayoutPanel
+                {
+                    Dock = DockStyle.Bottom,
+                    AutoSize = true,
+                    FlowDirection = FlowDirection.RightToLeft,
+                    Padding = new Padding(10, 6, 12, 10),
+                    BackColor = p.WindowBg
+                };
+                var btnClose = new Button
+                {
+                    Text = "닫기",
+                    Padding = new Padding(18, 5, 18, 5),
+                    MinimumSize = new Size(0, 32),
+                    DialogResult = DialogResult.OK
+                };
+                StyleSecondaryButton(btnClose, p);
+                pnlBottom.Controls.Add(btnClose);
+
+                dlg.Controls.Add(tabs);
+                dlg.Controls.Add(pnlBottom);
+                dlg.Controls.Add(lblTop);
+                dlg.AcceptButton = btnClose;
+                dlg.CancelButton = btnClose;
+                dlg.ShowDialog(owner);
+            }
+        }
     }
 }

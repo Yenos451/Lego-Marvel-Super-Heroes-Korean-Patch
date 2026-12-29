@@ -33,12 +33,12 @@ namespace LmshPatcher
         Label lblG;
         Label lblD;
         Label lblFont;
+        Label lblFontInfo;
         Label lblAtlas;
         TextBox txtGameDir;
         TextBox txtDataDir;
         Label lblGameStatus;
         Label lblDataStatus;
-        ComboBox cmbFont;
         ComboBox cmbAtlas;
         CheckBox chkReuseCache;
         CheckBox chkCredits;
@@ -46,6 +46,7 @@ namespace LmshPatcher
         Button btnInstall;
         Button btnUninstall;
         Button btnOpenEditor;
+        Button btnLicense;
         Button btnBrowseGame;
         Button btnBrowseData;
         ProgressBar progressBar;
@@ -195,8 +196,15 @@ namespace LmshPatcher
             tblOpt.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             tblOpt.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 45f));
 
-            lblFont = new Label { Text = "한글 폰트:", Anchor = AnchorStyles.Left, AutoSize = true, Margin = new Padding(0, 5, 8, 3) };
-            cmbFont = new ComboBox { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList, FlatStyle = FlatStyle.Flat, Margin = new Padding(0, 2, 14, 2) };
+            lblFont = new Label { Text = "적용 폰트:", Anchor = AnchorStyles.Left, AutoSize = true, Margin = new Padding(0, 5, 8, 3) };
+            lblFontInfo = new Label
+            {
+                Text = "Noto Sans KR Black (단일 내장 폰트 · 별도 설치 불필요 · SIL OFL 1.1)",
+                Anchor = AnchorStyles.Left,
+                AutoSize = true,
+                Font = new Font("맑은 고딕", 9.2f, FontStyle.Bold),
+                Margin = new Padding(0, 5, 14, 3)
+            };
             lblAtlas = new Label { Text = "폰트 해상도:", Anchor = AnchorStyles.Left, AutoSize = true, Margin = new Padding(0, 5, 8, 3) };
             cmbAtlas = new ComboBox { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList, FlatStyle = FlatStyle.Flat, Margin = new Padding(0, 2, 0, 2) };
             cmbAtlas.Items.Add("4096x4096 (고화질 권장)");
@@ -208,7 +216,7 @@ namespace LmshPatcher
             chkInstallDll = new CheckBox { Text = "XAPOFX1_5.dll 프록시 로더 설치 (PATCH.DAT 활성화 · 자막 설정/UTF-8 깨짐 버그 수정 · 디스코드 오버레이 호환)", Checked = true, AutoSize = true, Margin = new Padding(2, 6, 2, 2) };
 
             tblOpt.Controls.Add(lblFont, 0, 0);
-            tblOpt.Controls.Add(cmbFont, 1, 0);
+            tblOpt.Controls.Add(lblFontInfo, 1, 0);
             tblOpt.Controls.Add(lblAtlas, 2, 0);
             tblOpt.Controls.Add(cmbAtlas, 3, 0);
             tblOpt.Controls.Add(chkReuseCache, 0, 1);
@@ -254,13 +262,24 @@ namespace LmshPatcher
                 Padding = new Padding(16, 8, 16, 8),
                 MinimumSize = new Size(0, 40),
                 Font = new Font("맑은 고딕", 9.5f),
-                Margin = new Padding(0, 0, 0, 0)
+                Margin = new Padding(0, 0, 10, 0)
             };
             btnOpenEditor.Click += (s, e) => OpenEditor();
+
+            btnLicense = new Button
+            {
+                Text = "라이선스 정보",
+                Padding = new Padding(14, 8, 14, 8),
+                MinimumSize = new Size(0, 40),
+                Font = new Font("맑은 고딕", 9.5f),
+                Margin = new Padding(0, 0, 0, 0)
+            };
+            btnLicense.Click += (s, e) => ThemeHelper.ShowLicenseDialog(this, theme);
 
             pnlBtns.Controls.Add(btnInstall);
             pnlBtns.Controls.Add(btnUninstall);
             pnlBtns.Controls.Add(btnOpenEditor);
+            pnlBtns.Controls.Add(btnLicense);
 
             // 4. Progress bar
             var pnlProg = new TableLayoutPanel
@@ -323,6 +342,7 @@ namespace LmshPatcher
             }
             foreach (var lbl in new[] { lblG, lblD, lblFont, lblAtlas, lblProgress })
                 lbl.ForeColor = theme.TextPrimary;
+            lblFontInfo.ForeColor = theme.Accent;
 
             foreach (var chk in new[] { chkReuseCache, chkCredits, chkInstallDll })
                 chk.ForeColor = theme.TextPrimary;
@@ -336,52 +356,32 @@ namespace LmshPatcher
             txtLog.BackColor = theme.InputBg;
             txtLog.ForeColor = theme.TextPrimary;
 
-            foreach (var cb in new[] { cmbFont, cmbAtlas })
-            {
-                cb.BackColor = theme.InputBg;
-                cb.ForeColor = theme.TextPrimary;
-            }
+            cmbAtlas.BackColor = theme.InputBg;
+            cmbAtlas.ForeColor = theme.TextPrimary;
 
             ThemeHelper.StylePrimaryButton(btnInstall, theme.Accent, Color.White);
             ThemeHelper.StyleSecondaryButton(btnUninstall, theme, theme.DangerText);
             ThemeHelper.StyleSecondaryButton(btnOpenEditor, theme);
+            ThemeHelper.StyleSecondaryButton(btnLicense, theme);
             ThemeHelper.StyleSecondaryButton(btnBrowseGame, theme);
             ThemeHelper.StyleSecondaryButton(btnBrowseData, theme);
         }
 
         void InitializeDefaults()
         {
-            PopulateFonts();
             txtGameDir.Text = SteamLocator.FindGameDirectory();
             txtDataDir.Text = SteamLocator.FindDataDirectory();
             RefreshStatus();
 
             AppendLog(string.Format("[Init] LMSH Korean Patcher v{0} ({1}, 테마={2})",
                 PatchService.AppVersion, PatchService.BuildConfigLabel, theme.IsDark ? "시스템 다크" : "시스템 라이트"));
+            AppendLog("[Init] 적용 폰트: Noto Sans KR Black (" + (EmbeddedAssets.HasEmbeddedFont() ? "단일 내장 폰트 · SIL OFL 1.1" : "시스템 폰트") + ")");
             string dll = SteamLocator.FindProxyDllPath();
             string dllInfo = !string.IsNullOrEmpty(dll) ? dll
                 : (EmbeddedAssets.HasEmbeddedProxyDll() ? "(내장 XAPOFX1_5.dll 사용 - 단일 EXE)" : "(미발견)");
             AppendLog("[Init] 프록시 로더(XAPOFX1_5.dll): " + dllInfo);
             if (string.IsNullOrEmpty(txtDataDir.Text) && EmbeddedAssets.HasEmbeddedTranslations())
                 AppendLog("[Init] 번역 데이터: 단일 EXE 내장 데이터 자동 사용 (외부 data 폴더 선택 시 우선 적용)");
-        }
-
-        void PopulateFonts()
-        {
-            var preferred = new[] { "Noto Sans KR", "본고딕", "Pretendard", "맑은 고딕", "Malgun Gothic", "나눔고딕", "NanumGothic", "굴림" };
-            var installed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var ff in FontFamily.Families) installed.Add(ff.Name);
-
-            foreach (string name in preferred)
-            {
-                if (installed.Contains(name) && !cmbFont.Items.Contains(name))
-                    cmbFont.Items.Add(name);
-            }
-            if (cmbFont.Items.Count == 0)
-            {
-                foreach (var ff in FontFamily.Families) cmbFont.Items.Add(ff.Name);
-            }
-            if (cmbFont.Items.Count > 0) cmbFont.SelectedIndex = 0;
         }
 
         void BrowseFolder(TextBox target, string desc)
@@ -440,7 +440,6 @@ namespace LmshPatcher
             btnUninstall.Enabled = !busy;
             btnBrowseGame.Enabled = !busy;
             btnBrowseData.Enabled = !busy;
-            cmbFont.Enabled = !busy;
             cmbAtlas.Enabled = !busy;
             chkReuseCache.Enabled = !busy;
             chkCredits.Enabled = !busy;
@@ -497,7 +496,7 @@ namespace LmshPatcher
                 GameDir = gameDir,
                 DataDir = dataDir,
                 ProxyDllPath = dllPath,
-                FontFamilyName = cmbFont.SelectedItem != null ? cmbFont.SelectedItem.ToString() : "Noto Sans KR",
+                FontFamilyName = "Noto Sans KR",
                 AtlasSize = cmbAtlas.SelectedIndex == 1 ? 2048 : 4096,
                 ReuseCachedFont = chkReuseCache.Checked,
                 IncludeCredits = chkCredits.Checked,
@@ -598,15 +597,20 @@ namespace LmshPatcher
                 string dllPath = SteamLocator.FindProxyDllPath();
                 bool hasEmbTsv = EmbeddedAssets.HasEmbeddedTranslations();
                 bool hasEmbDll = EmbeddedAssets.HasEmbeddedProxyDll();
+                bool hasEmbFont = EmbeddedAssets.HasEmbeddedFont();
                 int embTsvCount = hasEmbTsv ? EmbeddedAssets.LoadEmbeddedTranslations().Count : 0;
                 int embDllLen = hasEmbDll ? EmbeddedAssets.GetEmbeddedProxyDll().Length : 0;
+                int embFontLen = hasEmbFont ? EmbeddedAssets.GetEmbeddedFontBytes().Length : 0;
+                string embOfl = EmbeddedAssets.GetEmbeddedFontLicense();
+                int embOflLen = string.IsNullOrEmpty(embOfl) ? 0 : embOfl.Length;
                 string report = string.Format(
-                    "App=LMSH_Korean_Patcher\r\nVersion={0}\r\nConfig={1}\r\nSystemDarkMode={2}\r\nGameDir={3}\r\nDataDir={4}\r\nProxyDll={5}\r\nEmbeddedTsvCount={6}\r\nEmbeddedProxyDllBytes={7}\r\n",
-                    PatchService.AppVersion, PatchService.BuildConfigLabel, ThemeHelper.IsSystemDarkMode(), gameDir, dataDir, dllPath, embTsvCount, embDllLen);
+                    "App=LMSH_Korean_Patcher\r\nVersion={0}\r\nConfig={1}\r\nSystemDarkMode={2}\r\nGameDir={3}\r\nDataDir={4}\r\nProxyDll={5}\r\nEmbeddedTsvCount={6}\r\nEmbeddedProxyDllBytes={7}\r\nEmbeddedFontBytes={8}\r\nEmbeddedOflLicenseChars={9}\r\n",
+                    PatchService.AppVersion, PatchService.BuildConfigLabel, ThemeHelper.IsSystemDarkMode(), gameDir, dataDir, dllPath, embTsvCount, embDllLen, embFontLen, embOflLen);
                 if (args.Length > 1) File.WriteAllText(args[1], report, System.Text.Encoding.UTF8);
                 bool ok = !string.IsNullOrEmpty(gameDir) &&
                           (!string.IsNullOrEmpty(dataDir) || embTsvCount == 3702) &&
-                          (!string.IsNullOrEmpty(dllPath) || embDllLen > 10000);
+                          (!string.IsNullOrEmpty(dllPath) || embDllLen > 10000) &&
+                          embFontLen > 1000000 && embOflLen > 1000;
                 return ok ? 0 : 2;
             }
 

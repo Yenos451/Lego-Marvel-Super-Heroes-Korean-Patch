@@ -34,13 +34,33 @@ $cfgFlags = if ($Configuration -eq "Debug") {
     @("/debug-", "/optimize+", "/define:RELEASE")
 }
 
-# Build embedded resource flags for true single-EXE distribution (copyright-safe: 2-column Korean TSVs + own XAPOFX1_5.dll only!)
+# Build embedded resource flags for true single-EXE distribution:
+# - Own XAPOFX1_5.dll (MPL-2.0)
+# - 2-column Korean TSVs, credits titles, glossary (MPL-2.0)
+# - Noto Sans KR Black TTF + SIL OFL 1.1 license text + MPL-2.0 LICENSE
 $resFlags = @()
 $proxyDll = Join-Path $appOutDir "XAPOFX1_5.dll"
 if (-not (Test-Path $proxyDll)) {
     throw "Proxy DLL not found at $proxyDll. Build loader\build_loader.ps1 -Configuration $Configuration first!"
 }
 $resFlags += "/resource:$proxyDll,LMSH.XAPOFX1_5.dll"
+
+$fontTtf = Join-Path $PSScriptRoot "assets\fonts\NotoSansKR-Black.ttf"
+if (-not (Test-Path $fontTtf)) {
+    throw "Bundled font not found at $fontTtf"
+}
+$resFlags += "/resource:$fontTtf,LMSH.NotoSansKR-Black.ttf"
+
+$oflTxt = Join-Path $root "licenses\OFL-NotoSansKR.txt"
+if (-not (Test-Path $oflTxt)) {
+    throw "Font OFL license not found at $oflTxt"
+}
+$resFlags += "/resource:$oflTxt,LMSH.OFL-NotoSansKR.txt"
+
+$appLicense = Join-Path $root "LICENSE"
+if (Test-Path $appLicense) {
+    $resFlags += "/resource:$appLicense,LMSH.LICENSE.txt"
+}
 
 $tsvDir = Join-Path $dataDir "translations"
 foreach ($f in (Get-ChildItem -Path $tsvDir -Filter "*.tsv" | Sort-Object Name)) {

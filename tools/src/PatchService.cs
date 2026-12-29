@@ -12,6 +12,7 @@ namespace LmshPatcher
         public string DataDir;
         public string ProxyDllPath;
         public string CacheDir;
+        public string FontFilePath;
         public string FontFamilyName = "Noto Sans KR";
         public int AtlasSize = 4096;
         public bool ReuseCachedFont = true;
@@ -192,12 +193,26 @@ namespace LmshPatcher
 
             if (ft2Bytes == null)
             {
-                prog(30, string.Format("한글 폰트 아틀라스 생성 중 ({0}, {1}x{1})...", opt.FontFamilyName, opt.AtlasSize));
-                log(string.Format("[PatchService] 폰트 렌더링 시작: {0} ({1}x{1} DXT5) - 약 10~20초 소요", opt.FontFamilyName, opt.AtlasSize));
+                string resolvedFontPath = opt.FontFilePath;
+                if (string.IsNullOrWhiteSpace(resolvedFontPath) || !File.Exists(resolvedFontPath))
+                {
+                    resolvedFontPath = EmbeddedAssets.EnsureEmbeddedFontOnDisk(cacheDir);
+                }
+                if (string.IsNullOrWhiteSpace(resolvedFontPath) || !File.Exists(resolvedFontPath))
+                {
+                    string repoFont = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\tools\assets\fonts\NotoSansKR-Black.ttf"));
+                    if (File.Exists(repoFont)) resolvedFontPath = repoFont;
+                }
+
+                prog(30, string.Format("한글 폰트 아틀라스 생성 중 ({0} Black, {1}x{1})...", opt.FontFamilyName, opt.AtlasSize));
+                log(string.Format("[PatchService] 폰트 렌더링 시작: {0} Black ({1}x{1} DXT5, {2}) - 약 10~20초 소요",
+                    opt.FontFamilyName, opt.AtlasSize,
+                    !string.IsNullOrEmpty(resolvedFontPath) ? "단일 내장 폰트 · SIL OFL 1.1" : "시스템 폰트"));
                 supportedChars = Ft2Builder.Build(new Ft2BuildOptions
                 {
                     OriginalFt2Bytes = origFt2Bytes,
                     OutputFt2Path = cachedFt2Path,
+                    FontFilePath = resolvedFontPath,
                     FontFamilyName = opt.FontFamilyName,
                     AtlasSize = opt.AtlasSize,
                     LineHeight = lineH,
