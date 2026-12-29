@@ -1,5 +1,14 @@
 # LEGO Marvel Super Heroes 한국어 패치 (Korean Patch)
 
+[![Latest Release](https://img.shields.io/github/v/release/Yenos451/Lego-Marvel-Super-Heroes-Korean-Patch?label=%EC%B5%9C%EC%8B%A0%20%EB%A6%B4%EB%A6%AC%EC%A6%88&color=2563eb)](https://github.com/Yenos451/Lego-Marvel-Super-Heroes-Korean-Patch/releases/latest)
+[![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg)](LICENSE)
+[![Font License: SIL OFL 1.1](https://img.shields.io/badge/Font_License-OFL_1.1-blue.svg)](licenses/OFL-NotoSansKR.txt)
+
+> **바로 다운로드 (최신 릴리즈)**  
+> - **릴리즈 페이지 이동**: [최신 버전 다운로드 (Releases)](https://github.com/Yenos451/Lego-Marvel-Super-Heroes-Korean-Patch/releases/latest)  
+> - **한글 패처 직접 다운로드**: [LMSH_Korean_Patcher.exe](https://github.com/Yenos451/Lego-Marvel-Super-Heroes-Korean-Patch/releases/latest/download/LMSH_Korean_Patcher.exe) (단일 파일 · 별도 ZIP/폰트 설치 불필요)  
+> - **번역 에디터 직접 다운로드**: [LMSH_Translation_Editor.exe](https://github.com/Yenos451/Lego-Marvel-Super-Heroes-Korean-Patch/releases/latest/download/LMSH_Translation_Editor.exe) (선택 사항)
+
 Steam 정품 **LEGO® Marvel Super Heroes**를 위한 비파괴(Non-Destructive) 한국어 패치 프로젝트입니다.  
 원본 게임 실행 파일(`LEGOMARVEL.exe`)이나 아카이브(`GAME*.DAT`)를 일절 수정하지 않으며, 사용자가 보유한 정품 게임 파일에서 로컬로 패치(`PATCH.DAT`)를 생성해 적용합니다.
 
@@ -30,7 +39,7 @@ Steam 정품 **LEGO® Marvel Super Heroes**를 위한 비파괴(Non-Destructive)
 ## 설치 및 사용 방법
 
 ### 1. 한글 패치 설치 (일반 사용자)
-1. [Releases](../../releases) 페이지에서 **`LMSH_Korean_Patcher.exe`**(단일 파일)를 다운로드합니다.
+1. [최신 릴리즈 페이지](https://github.com/Yenos451/Lego-Marvel-Super-Heroes-Korean-Patch/releases/latest)에서 **`LMSH_Korean_Patcher.exe`**(단일 파일)를 다운로드합니다.
 2. `LMSH_Korean_Patcher.exe`를 실행합니다.
    - Steam에 설치된 `LEGO Marvel Super Heroes` 경로를 자동으로 감지합니다.
    - 한글 폰트(`Noto Sans KR Black`)가 내장되어 있어 별도의 폰트 설치나 선택 과정 없이 바로 적용됩니다.
