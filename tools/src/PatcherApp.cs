@@ -61,7 +61,7 @@ namespace LmshPatcher
             StartPosition = FormStartPosition.CenterScreen;
             AutoScaleMode = AutoScaleMode.None;
             Font = new Font("맑은 고딕", 9.5f, FontStyle.Regular);
-            ThemeHelper.ApplyInitialWindowSize(this, 960, 680, 820, 580);
+            ThemeHelper.ApplyInitialWindowSize(this, 960, 720, 820, 600);
 
             ThemeHelper.ApplyAppIcon(this);
             BuildUi();
@@ -120,6 +120,7 @@ namespace LmshPatcher
                 ColumnCount = 1,
                 RowCount = 5
             };
+            main.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
             main.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             main.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             main.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -132,12 +133,14 @@ namespace LmshPatcher
                 Text = " 경로 설정 ",
                 Dock = DockStyle.Fill,
                 Padding = new Padding(12, 10, 12, 10),
-                AutoSize = true
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink
             };
             var tblPaths = new TableLayoutPanel
             {
                 Dock = DockStyle.Fill,
                 AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 ColumnCount = 3,
                 RowCount = 4
             };
@@ -182,47 +185,68 @@ namespace LmshPatcher
                 Dock = DockStyle.Fill,
                 Padding = new Padding(12, 10, 12, 10),
                 AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 Margin = new Padding(0, 8, 0, 0)
             };
             var tblOpt = new TableLayoutPanel
             {
                 Dock = DockStyle.Fill,
                 AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 ColumnCount = 4,
                 RowCount = 3
             };
             tblOpt.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-            tblOpt.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 55f));
+            tblOpt.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
             tblOpt.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-            tblOpt.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 45f));
+            tblOpt.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            tblOpt.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            tblOpt.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            tblOpt.RowStyles.Add(new RowStyle(SizeType.AutoSize));
 
             lblFont = new Label { Text = "적용 폰트:", Anchor = AnchorStyles.Left, AutoSize = true, Margin = new Padding(0, 5, 8, 3) };
             lblFontInfo = new Label
             {
-                Text = "Noto Sans KR Black (단일 내장 폰트 · 별도 설치 불필요 · SIL OFL 1.1)",
+                Text = "Noto Sans KR Black (단일 내장 폰트 · SIL OFL 1.1)",
                 Anchor = AnchorStyles.Left,
                 AutoSize = true,
                 Font = new Font("맑은 고딕", 9.2f, FontStyle.Bold),
-                Margin = new Padding(0, 5, 14, 3)
+                Margin = new Padding(0, 5, 16, 3)
             };
             lblAtlas = new Label { Text = "폰트 해상도:", Anchor = AnchorStyles.Left, AutoSize = true, Margin = new Padding(0, 5, 8, 3) };
-            cmbAtlas = new ComboBox { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList, FlatStyle = FlatStyle.Flat, Margin = new Padding(0, 2, 0, 2) };
+            cmbAtlas = new ComboBox
+            {
+                Width = ThemeHelper.ScalePx(215),
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                FlatStyle = FlatStyle.Flat,
+                Anchor = AnchorStyles.Left | AnchorStyles.Right,
+                Margin = new Padding(0, 2, 0, 2)
+            };
             cmbAtlas.Items.Add("4096x4096 (고화질 권장)");
             cmbAtlas.Items.Add("2048x2048 (경량)");
             cmbAtlas.SelectedIndex = 0;
 
-            chkReuseCache = new CheckBox { Text = "캐시된 한글 폰트(font_nxg.ft2) 재사용 (빠른 재빌드)", Checked = true, AutoSize = true, Margin = new Padding(2, 8, 12, 2) };
+            chkReuseCache = new CheckBox { Text = "캐시된 한글 폰트(font_nxg.ft2) 재사용 (빠른 재빌드)", Checked = true, AutoSize = true, Margin = new Padding(2, 8, 16, 2) };
             chkCredits = new CheckBox { Text = "크레딧 직책명·제목 번역 포함 (개발자 이름은 영문 유지)", Checked = true, AutoSize = true, Margin = new Padding(2, 8, 2, 2) };
             chkInstallDll = new CheckBox { Text = "XAPOFX1_5.dll 프록시 로더 설치 (PATCH.DAT 활성화 · 자막 설정/UTF-8 깨짐 버그 수정 · 디스코드 오버레이 호환)", Checked = true, AutoSize = true, Margin = new Padding(2, 6, 2, 2) };
+
+            var pnlCheckRow = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                WrapContents = true,
+                Margin = new Padding(0)
+            };
+            pnlCheckRow.Controls.Add(chkReuseCache);
+            pnlCheckRow.Controls.Add(chkCredits);
 
             tblOpt.Controls.Add(lblFont, 0, 0);
             tblOpt.Controls.Add(lblFontInfo, 1, 0);
             tblOpt.Controls.Add(lblAtlas, 2, 0);
             tblOpt.Controls.Add(cmbAtlas, 3, 0);
-            tblOpt.Controls.Add(chkReuseCache, 0, 1);
-            tblOpt.SetColumnSpan(chkReuseCache, 2);
-            tblOpt.Controls.Add(chkCredits, 2, 1);
-            tblOpt.SetColumnSpan(chkCredits, 2);
+            tblOpt.Controls.Add(pnlCheckRow, 0, 1);
+            tblOpt.SetColumnSpan(pnlCheckRow, 4);
             tblOpt.Controls.Add(chkInstallDll, 0, 2);
             tblOpt.SetColumnSpan(chkInstallDll, 4);
 
@@ -233,6 +257,7 @@ namespace LmshPatcher
             {
                 Dock = DockStyle.Fill,
                 AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 FlowDirection = FlowDirection.LeftToRight,
                 Margin = new Padding(0, 10, 0, 8)
             };
@@ -290,6 +315,7 @@ namespace LmshPatcher
                 RowCount = 2,
                 Margin = new Padding(0, 2, 0, 6)
             };
+            pnlProg.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
             lblProgress = new Label { Text = "준비 완료.", AutoSize = true, Margin = new Padding(0, 0, 0, 4) };
             progressBar = new ProgressBar { Dock = DockStyle.Fill, Height = 20, Minimum = 0, Maximum = 100 };
             pnlProg.Controls.Add(lblProgress, 0, 0);
