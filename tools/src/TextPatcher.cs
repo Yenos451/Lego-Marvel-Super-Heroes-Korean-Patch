@@ -6,8 +6,38 @@ using System.Text.RegularExpressions;
 
 namespace LmshPatcher
 {
+    public class OriginalCsvEntry
+    {
+        public string Key;
+        public string Type;
+        public string English;
+    }
+
     public static class TextPatcher
     {
+        public static Dictionary<string, OriginalCsvEntry> ParseOriginalCsvEntries(byte[] origCsvBytes)
+        {
+            var result = new Dictionary<string, OriginalCsvEntry>(StringComparer.Ordinal);
+            if (origCsvBytes == null || origCsvBytes.Length == 0) return result;
+            string content = Encoding.UTF8.GetString(origCsvBytes);
+            var rows = ParseCsv(content);
+            for (int r = 1; r < rows.Count; r++)
+            {
+                var row = rows[r];
+                if (row.Count < 4) continue;
+                string label = row[0];
+                string plat = row[1];
+                string type = row[2];
+                string eng = row[3];
+                if (string.IsNullOrEmpty(label) || string.IsNullOrEmpty(eng)) continue;
+                string key = label + "|" + plat;
+                if (!result.ContainsKey(key))
+                {
+                    result[key] = new OriginalCsvEntry { Key = key, Type = type, English = eng };
+                }
+            }
+            return result;
+        }
         public static void ExtractCategorizedTsvs(string origCsvPath, string outDir)
         {
             Directory.CreateDirectory(outDir);
@@ -124,7 +154,13 @@ namespace LmshPatcher
 
         public static byte[] PatchTextCsv(string origCsvPath, Dictionary<string, string> translations, HashSet<char> supportedFontChars, bool strictValidation)
         {
-            string content = File.ReadAllText(origCsvPath, Encoding.UTF8);
+            return PatchTextCsv(File.ReadAllBytes(origCsvPath), translations, supportedFontChars, strictValidation, null);
+        }
+
+        public static byte[] PatchTextCsv(byte[] origCsvBytes, Dictionary<string, string> translations, HashSet<char> supportedFontChars, bool strictValidation, Action<string> log)
+        {
+            Action<string> writeLog = log ?? (s => Console.WriteLine(s));
+            string content = Encoding.UTF8.GetString(origCsvBytes);
             var rows = ParseCsv(content);
             if (rows.Count == 0) throw new Exception("Empty text.csv!");
 
@@ -151,7 +187,12 @@ namespace LmshPatcher
                     if (!translations.TryGetValue(label, out kor)) continue;
                 }
 
-                warnings += ValidateTags(label + "|" + plat, row[3], kor);
+                string warnMsg = ValidateTagsDetail(row[3], kor);
+                if (!string.IsNullOrEmpty(warnMsg))
+                {
+                    writeLog(string.Format("[Validate] WARNING on '{0}|{1}': {2}", label, plat, warnMsg));
+                    warnings++;
+                }
                 if (supportedFontChars != null)
                 {
                     foreach (char c in kor)
@@ -167,13 +208,13 @@ namespace LmshPatcher
                 replaced++;
             }
 
-            Console.WriteLine(string.Format("[TextPatcher] Patched {0}/{1} PC/All rows ({2:F1}%), tag warnings={3}, missing font glyphs={4}",
+            writeLog(string.Format("[TextPatcher] Patched {0}/{1} PC/All rows ({2:F1}%), tag warnings={3}, missing font glyphs={4}",
                 replaced, totalPcAll, totalPcAll > 0 ? (100.0 * replaced / totalPcAll) : 0.0, warnings, missingCharSet.Count));
 
             if (missingCharSet.Count > 0)
             {
                 string missingStr = new string(new List<char>(missingCharSet).ToArray());
-                Console.WriteLine("[TextPatcher] MISSING GLYPHS: " + missingStr);
+                writeLog("[TextPatcher] MISSING GLYPHS: " + missingStr);
                 if (strictValidation)
                     throw new Exception("Missing glyphs in font: " + missingStr);
             }
@@ -197,7 +238,20 @@ namespace LmshPatcher
 
         public static byte[] PatchCreditsFile(string origCreditsPath, Dictionary<string, string> titleMap, HashSet<char> supportedFontChars, out int replacedCount)
         {
-            string[] lines = File.ReadAllLines(origCreditsPath, Encoding.UTF8);
+            return PatchCreditsFile(File.ReadAllBytes(origCreditsPath), titleMap, supportedFontChars, out replacedCount);
+        }
+
+        public static byte[] PatchCreditsFile(byte[] origCreditsBytes, Dictionary<string, string> titleMap, HashSet<char> supportedFontChars, out int replacedCount)
+        {
+            string text = Encoding.UTF8.GetString(origCreditsBytes);
+            if (text.Length > 0 && text[0] == '\uFEFF') text = text.Substring(1);
+            string[] lines = text.Replace("\r\n", "\n").Replace("\r", "\n").Split('\n');
+            if (lines.Length > 0 && lines[lines.Length - 1].Length == 0)
+            {
+                var trimmed = new string[lines.Length - 1];
+                Array.Copy(lines, trimmed, trimmed.Length);
+                lines = trimmed;
+            }
             var outLines = new List<string>(lines.Length);
             replacedCount = 0;
             var rx = new Regex(@"^(\s*(?:heading|title|company)\s+"")([^""]+)("")(.*)$", RegexOptions.IgnoreCase);
@@ -231,51 +285,42 @@ namespace LmshPatcher
             return new UTF8Encoding(true).GetBytes(string.Join("\r\n", outLines) + "\r\n");
         }
 
-        static int ValidateTags(string key, string orig, string trans)
+        public static string ValidateTagsDetail(string orig, string trans)
         {
-            int w = 0;
+            if (string.IsNullOrEmpty(orig) || string.IsNullOrEmpty(trans)) return "";
+            var issues = new List<string>();
             var origBtns = Regex.Matches(orig, @"\[\[[^\]]+\]\]");
             var transBtns = Regex.Matches(trans, @"\[\[[^\]]+\]\]");
             if (origBtns.Count != transBtns.Count)
-            {
-                Console.WriteLine(string.Format("[Validate] WARNING: Button tag count mismatch on '{0}' (orig={1}, trans={2})",
-                    key, origBtns.Count, transBtns.Count));
-                w++;
-            }
+                issues.Add(string.Format("버튼 태그([[...]]) 개수 불일치 (원문={0}, 번역={1})", origBtns.Count, transBtns.Count));
+
             var origColor = Regex.Matches(orig, @"~[0-9A-Za-z]");
             var transColor = Regex.Matches(trans, @"~[0-9A-Za-z]");
             if (origColor.Count != transColor.Count)
-            {
-                Console.WriteLine(string.Format("[Validate] WARNING: Color open tag count mismatch on '{0}' (orig={1}, trans={2})",
-                    key, origColor.Count, transColor.Count));
-                w++;
-            }
+                issues.Add(string.Format("색상 시작 태그(~0~9) 개수 불일치 (원문={0}, 번역={1})", origColor.Count, transColor.Count));
+
             int origTilde = Regex.Matches(orig, @"~~").Count;
             int transTilde = Regex.Matches(trans, @"~~").Count;
             if (origTilde != transTilde)
-            {
-                Console.WriteLine(string.Format("[Validate] WARNING: Color close tag '~~' count mismatch on '{0}' (orig={1}, trans={2})",
-                    key, origTilde, transTilde));
-                w++;
-            }
+                issues.Add(string.Format("색상 닫기 태그(~~) 개수 불일치 (원문={0}, 번역={1})", origTilde, transTilde));
+
             var origFmt = Regex.Matches(orig, @"%[0-9]*[sdif]");
             var transFmt = Regex.Matches(trans, @"%[0-9]*[sdif]");
             if (origFmt.Count != transFmt.Count)
-            {
-                Console.WriteLine(string.Format("[Validate] WARNING: Format specifier (%s/%d) count mismatch on '{0}' (orig={1}, trans={2})",
-                    key, origFmt.Count, transFmt.Count));
-                w++;
-            }
-            return w;
+                issues.Add(string.Format("포맷(%s/%d) 개수 불일치 (원문={0}, 번역={1})", origFmt.Count, transFmt.Count));
+
+            return string.Join(" / ", issues);
         }
 
-        static string EscapeTsv(string s)
+        public static string EscapeTsv(string s)
         {
+            if (s == null) return "";
             return s.Replace("\\", "\\\\").Replace("\t", "\\t").Replace("\r", "").Replace("\n", "\\n");
         }
 
-        static string UnescapeTsv(string s)
+        public static string UnescapeTsv(string s)
         {
+            if (s == null) return "";
             var sb = new StringBuilder(s.Length);
             for (int i = 0; i < s.Length; i++)
             {

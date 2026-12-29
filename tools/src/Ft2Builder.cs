@@ -16,6 +16,7 @@ namespace LmshPatcher
     public class Ft2BuildOptions
     {
         public string OriginalFt2Path;
+        public byte[] OriginalFt2Bytes;
         public string OutputFt2Path;
         public string PreviewPngPath;
         public string FontFamilyName = "Noto Sans KR";
@@ -26,6 +27,7 @@ namespace LmshPatcher
         public float OutlineRatio = 0.105f;   // Crisp outer stroke (pen width = 2 * outer thickness)
         public bool IncludeFullKsx1001 = true;
         public string ExtraChars = "";
+        public Action<string> Log;
     }
 
     public static class Ft2Builder
@@ -81,9 +83,27 @@ namespace LmshPatcher
             return (v + 3) & ~3;
         }
 
+        public static HashSet<char> ReadSupportedChars(byte[] b)
+        {
+            var set = new HashSet<char>();
+            if (b == null || b.Length < 0x46) return set;
+            int glyphCnt = (int)ReadU32BE(b, 0x3A);
+            int r1Pos = 0x3E + glyphCnt * 12;
+            if (r1Pos + 8 > b.Length) return set;
+            int mapCnt = (int)ReadU32BE(b, r1Pos + 4);
+            for (int i = 0; i < mapCnt; i++)
+            {
+                int o = r1Pos + 8 + i * 4;
+                if (o + 4 > b.Length) break;
+                ushort code = ReadU16BE(b, o);
+                if (code != 0xFFFF) set.Add((char)code);
+            }
+            return set;
+        }
+
         public static HashSet<char> Build(Ft2BuildOptions opt)
         {
-            byte[] origBytes = File.ReadAllBytes(opt.OriginalFt2Path);
+            byte[] origBytes = opt.OriginalFt2Bytes ?? File.ReadAllBytes(opt.OriginalFt2Path);
             int origDdsOff = (int)ReadU32BE(origBytes, 0) + 4;
             int origGlyphCnt = (int)ReadU32BE(origBytes, 0x3A);
             float origLineH = ReadF32BE(origBytes, 0x22);
