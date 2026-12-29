@@ -13,6 +13,7 @@ if (-not (Test-Path $csc)) {
 $root = Split-Path -Parent $PSScriptRoot
 $srcDir = Join-Path $PSScriptRoot "src"
 $iconPath = Join-Path $PSScriptRoot "assets\app_icon.ico"
+$dataDir = Join-Path $root "data"
 $cfgLower = $Configuration.ToLowerInvariant()
 $cliOutDir = Join-Path $PSScriptRoot ("bin\" + $cfgLower)
 $appOutDir = Join-Path $root ("build\" + $cfgLower)
@@ -32,7 +33,29 @@ $cfgFlags = if ($Configuration -eq "Debug") {
 } else {
     @("/debug-", "/optimize+", "/define:RELEASE")
 }
-$guiFlags = @("/nologo", "/target:winexe", "/platform:anycpu") + $commonRefs + $cfgFlags
+
+# Build embedded resource flags for true single-EXE distribution (copyright-safe: 2-column Korean TSVs + own XAPOFX1_5.dll only!)
+$resFlags = @()
+$proxyDll = Join-Path $appOutDir "XAPOFX1_5.dll"
+if (-not (Test-Path $proxyDll)) {
+    throw "Proxy DLL not found at $proxyDll. Build loader\build_loader.ps1 -Configuration $Configuration first!"
+}
+$resFlags += "/resource:$proxyDll,LMSH.XAPOFX1_5.dll"
+
+$tsvDir = Join-Path $dataDir "translations"
+foreach ($f in (Get-ChildItem -Path $tsvDir -Filter "*.tsv" | Sort-Object Name)) {
+    $resFlags += "/resource:$($f.FullName),LMSH.tsv.$($f.Name)"
+}
+$creditsTsv = Join-Path $dataDir "credits_titles.tsv"
+if (Test-Path $creditsTsv) {
+    $resFlags += "/resource:$creditsTsv,LMSH.credits_titles.tsv"
+}
+$glossaryMd = Join-Path $dataDir "glossary.md"
+if (Test-Path $glossaryMd) {
+    $resFlags += "/resource:$glossaryMd,LMSH.glossary.md"
+}
+
+$guiFlags = @("/nologo", "/target:winexe", "/platform:anycpu") + $commonRefs + $cfgFlags + $resFlags
 if (Test-Path $iconPath) {
     $guiFlags += "/win32icon:$iconPath"
 }
@@ -40,6 +63,7 @@ if (Test-Path $iconPath) {
 $sharedCore = @(
     (Join-Path $srcDir "DatBuilder.cs"),
     (Join-Path $srcDir "DatReader.cs"),
+    (Join-Path $srcDir "EmbeddedAssets.cs"),
     (Join-Path $srcDir "Ft2Builder.cs"),
     (Join-Path $srcDir "TextPatcher.cs"),
     (Join-Path $srcDir "PatchService.cs")
@@ -54,15 +78,15 @@ Write-Host "[Build] Compiling CLI lmsh-patcher.exe ($Configuration) -> $cliOut"
 & $csc /nologo /target:exe /platform:anycpu "/out:$cliOut" @commonRefs @cfgFlags @sharedCore (Join-Path $srcDir "Program.cs")
 if ($LASTEXITCODE -ne 0) { throw "lmsh-patcher.exe compilation failed ($LASTEXITCODE)" }
 
-# 2. GUI Korean Patcher (LMSH_Korean_Patcher.exe)
+# 2. Standalone Single-EXE GUI Korean Patcher (LMSH_Korean_Patcher.exe)
 $patcherOut = Join-Path $appOutDir "LMSH_Korean_Patcher.exe"
-Write-Host "[Build] Compiling GUI LMSH_Korean_Patcher.exe ($Configuration v1.0.0.0) -> $patcherOut"
+Write-Host "[Build] Compiling Single-EXE LMSH_Korean_Patcher.exe ($Configuration v1.0.0.0) -> $patcherOut"
 & $csc @guiFlags "/out:$patcherOut" @sharedCore @guiHelpers (Join-Path $srcDir "PatcherApp.cs")
 if ($LASTEXITCODE -ne 0) { throw "LMSH_Korean_Patcher.exe compilation failed ($LASTEXITCODE)" }
 
-# 3. GUI Translation Editor (LMSH_Translation_Editor.exe)
+# 3. Standalone Single-EXE GUI Translation Editor (LMSH_Translation_Editor.exe)
 $editorOut = Join-Path $appOutDir "LMSH_Translation_Editor.exe"
-Write-Host "[Build] Compiling GUI LMSH_Translation_Editor.exe ($Configuration v1.0.0.0) -> $editorOut"
+Write-Host "[Build] Compiling Single-EXE LMSH_Translation_Editor.exe ($Configuration v1.0.0.0) -> $editorOut"
 & $csc @guiFlags "/out:$editorOut" @sharedCore @guiHelpers (Join-Path $srcDir "EditorApp.cs")
 if ($LASTEXITCODE -ne 0) { throw "LMSH_Translation_Editor.exe compilation failed ($LASTEXITCODE)" }
 

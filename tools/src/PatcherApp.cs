@@ -359,7 +359,11 @@ namespace LmshPatcher
             AppendLog(string.Format("[Init] LMSH Korean Patcher v{0} ({1}, 테마={2})",
                 PatchService.AppVersion, PatchService.BuildConfigLabel, theme.IsDark ? "시스템 다크" : "시스템 라이트"));
             string dll = SteamLocator.FindProxyDllPath();
-            AppendLog("[Init] 프록시 로더(XAPOFX1_5.dll): " + (string.IsNullOrEmpty(dll) ? "(미발견 - 같은 폴더에 XAPOFX1_5.dll 필요)" : dll));
+            string dllInfo = !string.IsNullOrEmpty(dll) ? dll
+                : (EmbeddedAssets.HasEmbeddedProxyDll() ? "(내장 XAPOFX1_5.dll 사용 - 단일 EXE)" : "(미발견)");
+            AppendLog("[Init] 프록시 로더(XAPOFX1_5.dll): " + dllInfo);
+            if (string.IsNullOrEmpty(txtDataDir.Text) && EmbeddedAssets.HasEmbeddedTranslations())
+                AppendLog("[Init] 번역 데이터: 단일 EXE 내장 데이터 자동 사용 (외부 data 폴더 선택 시 우선 적용)");
         }
 
         void PopulateFonts()
@@ -409,16 +413,22 @@ namespace LmshPatcher
 
             string dataDir = txtDataDir.Text.Trim();
             string tsvDir = string.IsNullOrEmpty(dataDir) ? "" : Path.Combine(dataDir, "translations");
-            if (Directory.Exists(tsvDir))
+            if (Directory.Exists(tsvDir) && Directory.GetFiles(tsvDir, "*.tsv").Length > 0)
             {
                 int tsvCount = Directory.GetFiles(tsvDir, "*.tsv").Length;
                 bool hasCredits = File.Exists(Path.Combine(dataDir, "credits_titles.tsv"));
-                lblDataStatus.Text = string.Format("✓ 번역 파일 {0}개 감지됨{1}", tsvCount, hasCredits ? " + 크레딧 번역 포함" : "");
+                lblDataStatus.Text = string.Format("✓ 외부 번역 폴더 사용 ({0}개 TSV{1})", tsvCount, hasCredits ? " + 크레딧" : "");
+                lblDataStatus.ForeColor = theme.SuccessText;
+            }
+            else if (EmbeddedAssets.HasEmbeddedTranslations())
+            {
+                lblDataStatus.Text = string.Format("✓ 내장 번역 데이터 사용 ({0}개 TSV + 크레딧 — 단일 EXE 모드, 외부 폴더 지정 시 우선 적용)",
+                    EmbeddedAssets.ListEmbeddedTsvNames().Length);
                 lblDataStatus.ForeColor = theme.SuccessText;
             }
             else
             {
-                lblDataStatus.Text = "× data\\translations 폴더를 찾을 수 없습니다.";
+                lblDataStatus.Text = "× 번역 데이터를 찾을 수 없습니다. data 폴더를 선택하세요.";
                 lblDataStatus.ForeColor = theme.DangerText;
             }
         }
@@ -470,14 +480,15 @@ namespace LmshPatcher
                 MessageBox.Show(this, "유효한 게임 폴더를 선택해 주세요.", "경로 확인", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (!Directory.Exists(Path.Combine(dataDir, "translations")))
+            bool hasDiskData = !string.IsNullOrEmpty(dataDir) && Directory.Exists(Path.Combine(dataDir, "translations"));
+            if (!hasDiskData && !EmbeddedAssets.HasEmbeddedTranslations())
             {
                 MessageBox.Show(this, "번역 데이터(data\\translations) 폴더를 선택해 주세요.", "경로 확인", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (chkInstallDll.Checked && string.IsNullOrEmpty(dllPath))
+            if (chkInstallDll.Checked && string.IsNullOrEmpty(dllPath) && !EmbeddedAssets.HasEmbeddedProxyDll())
             {
-                MessageBox.Show(this, "XAPOFX1_5.dll 파일을 찾을 수 없습니다.\n패처 실행 파일과 같은 폴더에 XAPOFX1_5.dll을 배치해 주세요.", "파일 누락", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, "XAPOFX1_5.dll 파일을 찾을 수 없습니다.", "파일 누락", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -585,11 +596,18 @@ namespace LmshPatcher
                 string gameDir = SteamLocator.FindGameDirectory();
                 string dataDir = SteamLocator.FindDataDirectory();
                 string dllPath = SteamLocator.FindProxyDllPath();
+                bool hasEmbTsv = EmbeddedAssets.HasEmbeddedTranslations();
+                bool hasEmbDll = EmbeddedAssets.HasEmbeddedProxyDll();
+                int embTsvCount = hasEmbTsv ? EmbeddedAssets.LoadEmbeddedTranslations().Count : 0;
+                int embDllLen = hasEmbDll ? EmbeddedAssets.GetEmbeddedProxyDll().Length : 0;
                 string report = string.Format(
-                    "App=LMSH_Korean_Patcher\r\nVersion={0}\r\nConfig={1}\r\nSystemDarkMode={2}\r\nGameDir={3}\r\nDataDir={4}\r\nProxyDll={5}\r\n",
-                    PatchService.AppVersion, PatchService.BuildConfigLabel, ThemeHelper.IsSystemDarkMode(), gameDir, dataDir, dllPath);
+                    "App=LMSH_Korean_Patcher\r\nVersion={0}\r\nConfig={1}\r\nSystemDarkMode={2}\r\nGameDir={3}\r\nDataDir={4}\r\nProxyDll={5}\r\nEmbeddedTsvCount={6}\r\nEmbeddedProxyDllBytes={7}\r\n",
+                    PatchService.AppVersion, PatchService.BuildConfigLabel, ThemeHelper.IsSystemDarkMode(), gameDir, dataDir, dllPath, embTsvCount, embDllLen);
                 if (args.Length > 1) File.WriteAllText(args[1], report, System.Text.Encoding.UTF8);
-                return (!string.IsNullOrEmpty(gameDir) && !string.IsNullOrEmpty(dataDir) && !string.IsNullOrEmpty(dllPath)) ? 0 : 2;
+                bool ok = !string.IsNullOrEmpty(gameDir) &&
+                          (!string.IsNullOrEmpty(dataDir) || embTsvCount == 3702) &&
+                          (!string.IsNullOrEmpty(dllPath) || embDllLen > 10000);
+                return ok ? 0 : 2;
             }
 
             Application.EnableVisualStyles();

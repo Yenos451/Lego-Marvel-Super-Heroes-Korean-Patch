@@ -63,20 +63,41 @@ namespace LmshPatcher
             if (!SteamLocator.IsValidGameDirectory(opt.GameDir))
                 throw new Exception("유효한 LEGO Marvel Super Heroes 게임 폴더가 아닙니다.\nLEGOMARVEL.exe와 GAME.DAT가 있는 폴더를 선택해 주세요.");
 
-            string tsvDir = Path.Combine(opt.DataDir, "translations");
-            if (!Directory.Exists(tsvDir))
-                throw new Exception("번역 데이터 폴더(data\\translations)를 찾을 수 없습니다: " + tsvDir);
+            string tsvDir = string.IsNullOrWhiteSpace(opt.DataDir) ? "" : Path.Combine(opt.DataDir, "translations");
+            bool useDiskTsv = !string.IsNullOrEmpty(tsvDir) && Directory.Exists(tsvDir) && Directory.GetFiles(tsvDir, "*.tsv").Length > 0;
 
             prog(5, "번역 데이터(TSV) 로드 중...");
-            var translations = TextPatcher.LoadTranslationsDirectory(tsvDir);
-            log(string.Format("[PatchService] 번역 항목 {0:N0}개 로드 완료 ({1})", translations.Count, tsvDir));
-
-            string creditsTsv = Path.Combine(opt.DataDir, "credits_titles.tsv");
-            Dictionary<string, string> creditsMap = null;
-            if (opt.IncludeCredits && File.Exists(creditsTsv))
+            Dictionary<string, string> translations;
+            if (useDiskTsv)
             {
-                creditsMap = TextPatcher.LoadTsvTranslations(creditsTsv);
-                log(string.Format("[PatchService] 크레딧 직책 번역 {0:N0}개 로드 완료", creditsMap.Count));
+                translations = TextPatcher.LoadTranslationsDirectory(tsvDir);
+                log(string.Format("[PatchService] 외부 번역 항목 {0:N0}개 로드 완료 ({1})", translations.Count, tsvDir));
+            }
+            else if (EmbeddedAssets.HasEmbeddedTranslations())
+            {
+                translations = EmbeddedAssets.LoadEmbeddedTranslations(log);
+                log(string.Format("[PatchService] 내장 번역 항목 {0:N0}개 로드 완료 (단일 EXE 내장 데이터)", translations.Count));
+            }
+            else
+            {
+                throw new Exception("번역 데이터(data\\translations)를 찾을 수 없습니다.");
+            }
+
+            string creditsTsv = string.IsNullOrWhiteSpace(opt.DataDir) ? "" : Path.Combine(opt.DataDir, "credits_titles.tsv");
+            Dictionary<string, string> creditsMap = null;
+            if (opt.IncludeCredits)
+            {
+                if (!string.IsNullOrEmpty(creditsTsv) && File.Exists(creditsTsv))
+                {
+                    creditsMap = TextPatcher.LoadTsvTranslations(creditsTsv);
+                    log(string.Format("[PatchService] 외부 크레딧 직책 번역 {0:N0}개 로드 완료", creditsMap.Count));
+                }
+                else
+                {
+                    creditsMap = EmbeddedAssets.LoadEmbeddedCredits();
+                    if (creditsMap != null)
+                        log(string.Format("[PatchService] 내장 크레딧 직책 번역 {0:N0}개 로드 완료", creditsMap.Count));
+                }
             }
 
             // Collect extra non-KSX1001 characters
@@ -99,11 +120,11 @@ namespace LmshPatcher
                 throw new Exception("GAME.DAT에서 원본 텍스트(stuff\\text\\text.csv)를 찾을 수 없습니다.");
             log(string.Format("[PatchService] 원본 텍스트 추출 완료: {0} -> text.csv ({1:N0} bytes)", srcDat, origCsvBytes.Length));
 
-            // Determine font cache path
+            // Determine font cache path (AppData\Local so single-EXE leaves zero clutter next to the executable!)
             float lineH = opt.AtlasSize == 2048 ? 40f : 76f;
             float fontScale = (96.0f / lineH) * 0.60f;
             string cacheDir = string.IsNullOrWhiteSpace(opt.CacheDir)
-                ? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "cache")
+                ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"LMSH_Korean_Patch\cache")
                 : opt.CacheDir;
             Directory.CreateDirectory(cacheDir);
 
@@ -233,12 +254,20 @@ namespace LmshPatcher
             if (opt.InstallProxyDll)
             {
                 prog(95, "프록시 로더(XAPOFX1_5.dll) 설치 중...");
-                if (string.IsNullOrWhiteSpace(opt.ProxyDllPath) || !File.Exists(opt.ProxyDllPath))
-                    throw new Exception("프록시 로더(XAPOFX1_5.dll) 파일을 찾을 수 없습니다.\n경로: " + (opt.ProxyDllPath ?? "(없음)"));
-
                 string dstDll = Path.Combine(opt.GameDir, "XAPOFX1_5.dll");
-                File.Copy(opt.ProxyDllPath, dstDll, true);
-                log("[PatchService] 프록시 로더 설치 완료 -> " + dstDll);
+                if (!string.IsNullOrWhiteSpace(opt.ProxyDllPath) && File.Exists(opt.ProxyDllPath))
+                {
+                    File.Copy(opt.ProxyDllPath, dstDll, true);
+                    log("[PatchService] 외부 프록시 로더 설치 완료 -> " + dstDll);
+                }
+                else
+                {
+                    byte[] embDll = EmbeddedAssets.GetEmbeddedProxyDll();
+                    if (embDll == null || embDll.Length == 0)
+                        throw new Exception("프록시 로더(XAPOFX1_5.dll)를 찾을 수 없습니다.");
+                    File.WriteAllBytes(dstDll, embDll);
+                    log(string.Format("[PatchService] 내장 프록시 로더 설치 완료 -> {0} ({1:N0} bytes)", dstDll, embDll.Length));
+                }
 
                 // Clean up legacy dinput8.dll if present (prevents Discord overlay conflict)
                 string oldDInput = Path.Combine(opt.GameDir, "dinput8.dll");

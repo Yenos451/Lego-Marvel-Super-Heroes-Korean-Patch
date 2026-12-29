@@ -466,6 +466,13 @@ namespace LmshPatcher
                 catch { }
             }
 
+            if (string.IsNullOrEmpty(dataDir) && EmbeddedAssets.HasEmbeddedTranslations())
+            {
+                string localData = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "data");
+                EmbeddedAssets.ExtractEmbeddedDataTo(localData);
+                dataDir = localData;
+            }
+
             if (!string.IsNullOrEmpty(dataDir) && Directory.Exists(Path.Combine(dataDir, "translations")))
             {
                 string tsvDir = Path.Combine(dataDir, "translations");
@@ -882,7 +889,7 @@ namespace LmshPatcher
                 AtlasSize = 4096,
                 ReuseCachedFont = true,
                 IncludeCredits = true,
-                InstallProxyDll = !string.IsNullOrEmpty(dllPath)
+                InstallProxyDll = !string.IsNullOrEmpty(dllPath) || EmbeddedAssets.HasEmbeddedProxyDll()
             };
 
             isApplying = true;
@@ -937,8 +944,11 @@ namespace LmshPatcher
 
         void ShowGlossary()
         {
-            string glossPath = Path.Combine(dataDir, "glossary.md");
-            if (!File.Exists(glossPath))
+            string glossPath = string.IsNullOrEmpty(dataDir) ? "" : Path.Combine(dataDir, "glossary.md");
+            string glossText = (!string.IsNullOrEmpty(glossPath) && File.Exists(glossPath))
+                ? File.ReadAllText(glossPath, Encoding.UTF8)
+                : EmbeddedAssets.GetEmbeddedGlossary();
+            if (string.IsNullOrEmpty(glossText))
             {
                 MessageBox.Show(this, "glossary.md 파일을 찾을 수 없습니다.", "안내", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
@@ -951,7 +961,7 @@ namespace LmshPatcher
             glossaryWindow = new Form
             {
                 Text = "용어집 및 원작 관계별 말투 가이드 (glossary.md)",
-                Size = new Size(780, 620),
+                Size = new Size(ThemeHelper.ScalePx(780), ThemeHelper.ScalePx(620)),
                 StartPosition = FormStartPosition.CenterParent,
                 Font = new Font("맑은 고딕", 9.5f),
                 BackColor = theme.WindowBg,
@@ -971,7 +981,7 @@ namespace LmshPatcher
                 BackColor = theme.InputBg,
                 ForeColor = theme.TextPrimary,
                 Font = new Font("맑은 고딕", 9.5f),
-                Text = File.ReadAllText(glossPath, Encoding.UTF8).Replace("\r\n", "\n").Replace("\n", "\r\n")
+                Text = glossText.Replace("\r\n", "\n").Replace("\n", "\r\n")
             };
             glossaryWindow.Controls.Add(glossaryTextBox);
             glossaryWindow.Show(this);
@@ -1025,13 +1035,18 @@ namespace LmshPatcher
                     if (csvBytes != null)
                         origCount = TextPatcher.ParseOriginalCsvEntries(csvBytes).Count;
                 }
-                var tsvMap = TextPatcher.LoadTranslationsDirectory(Path.Combine(dataDir, "translations"));
-                var crMap = TextPatcher.LoadTsvTranslations(Path.Combine(dataDir, "credits_titles.tsv"));
+                var tsvMap = !string.IsNullOrEmpty(dataDir)
+                    ? TextPatcher.LoadTranslationsDirectory(Path.Combine(dataDir, "translations"))
+                    : EmbeddedAssets.LoadEmbeddedTranslations();
+                var crMap = (!string.IsNullOrEmpty(dataDir) && File.Exists(Path.Combine(dataDir, "credits_titles.tsv")))
+                    ? TextPatcher.LoadTsvTranslations(Path.Combine(dataDir, "credits_titles.tsv"))
+                    : EmbeddedAssets.LoadEmbeddedCredits();
+                int embDllLen = EmbeddedAssets.HasEmbeddedProxyDll() ? EmbeddedAssets.GetEmbeddedProxyDll().Length : 0;
                 string report = string.Format(
-                    "App=LMSH_Translation_Editor\r\nVersion={0}\r\nConfig={1}\r\nSystemDarkMode={2}\r\nGameDir={3}\r\nDataDir={4}\r\nOrigCsvEntries={5}\r\nTsvEntries={6}\r\nCreditEntries={7}\r\n",
-                    PatchService.AppVersion, PatchService.BuildConfigLabel, ThemeHelper.IsSystemDarkMode(), gameDir, dataDir, origCount, tsvMap.Count, crMap.Count);
+                    "App=LMSH_Translation_Editor\r\nVersion={0}\r\nConfig={1}\r\nSystemDarkMode={2}\r\nGameDir={3}\r\nDataDir={4}\r\nOrigCsvEntries={5}\r\nTsvEntries={6}\r\nCreditEntries={7}\r\nEmbeddedProxyDllBytes={8}\r\n",
+                    PatchService.AppVersion, PatchService.BuildConfigLabel, ThemeHelper.IsSystemDarkMode(), gameDir, dataDir, origCount, tsvMap.Count, crMap != null ? crMap.Count : 0, embDllLen);
                 if (args.Length > 1) File.WriteAllText(args[1], report, Encoding.UTF8);
-                return (origCount > 3000 && tsvMap.Count == 3702 && crMap.Count > 100) ? 0 : 2;
+                return (origCount > 3000 && tsvMap.Count == 3702 && crMap != null && crMap.Count > 100 && embDllLen > 10000) ? 0 : 2;
             }
 
             Application.EnableVisualStyles();
