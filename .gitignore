@@ -42,6 +42,7 @@ LEGOMARVEL.exe
 *.swp
 *.cache
 *_preview.png
+docs/RELEASE_NOTES*.md
 
 # ==============================================================================
 # Local settings, credentials, and signing keys
