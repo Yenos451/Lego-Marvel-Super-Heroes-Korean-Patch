@@ -1,0 +1,177 @@
+# KEY(LABEL|PLATFORM)	KOREAN
+HINT_HUB_MAP|PC	뉴욕 시티를 탐험할 때 [[SELECT]] 키를 눌러 ~5지도~~를 열 수 있습니다.
+HINT_MAPROTATION|PC	~5지도~~를 보는 동안 [[R3]] 키를 눌러 ~0지도 회전~~을 고정하거나 해제하세요.
+HINT_PREGALACTUS2|All	[[S.H.I.E.L.D.]] 호송대가 어보미네이션과 매그니토를 ~0센트럴 파크~~ 집결지로 데려왔습니다. 그곳으로 가서 합류하세요.
+HINT_TEST|All	메커니즘을 개선해 주세요
+HINT_CHARTOKEN|All	[[TAG]] 키를 길게 눌러 ~7캐릭터 목록~~을 열고 [[JUMP]] 키로 선택하면 잠금 해제한 ~0캐릭터~~와 ~0탈것~~을 구매할 수 있습니다.
+HINT_PREHYDRA6|All	끔찍한 일에 쓰이기 전에 ~0아크 리액터~~를 되찾아야 합니다. 신호를 따라 찾아내세요!
+HINT_RCVEHICLES|All	[[LSTICK]]으로 ~0원격 조종 탈것~~을 움직이고, [[SPECIAL]] 키를 눌러 ~1후진~~하세요.
+HINT_PREASTEROIDMISLAND1|All	서둘러 그 비행기로 가세요. 매그니토보다 먼저 소행성 M에 도착해야 합니다!
+HINT_PRELATVERIA1|All	판타스틱 포, 지금 즉시 ~0라트베리아~~로 출동해 주세요. ~4판타스티카~~를 타면 빠르게 도착할 수 있을 겁니다...
+HINT_MAGIC_POS|All	[[SPECIAL]] 키를 길게 눌러 ~5염력~~으로 특정 오브젝트를 조작하세요.
+HINT_MAGIC_NEG|All	특정 오브젝트를 움직이려면 ~5염력 능력~~이 필요합니다.
+HINT_NOTYET|All	지금 사용할 수 없는 장치가 보이면 나중에 프리 플레이에서 다른 캐릭터로 다시 방문해 보세요.
+HINT_ACWELCOME|All	뉴욕에 돌아오신 걸 환영합니다, 여러분!
+HINT_ACHOSTAGE|All	현장 목격자들에 따르면 샌드맨이 역 안에서 인질들을 붙잡고 있다고 합니다!
+HINT_ACABOM|All	안으로 들어가려면 어보미네이션부터 돌파해야겠군요!
+HINT_ACSAND|All	온통 모래투성이군요... 하지만 해변 휴가 기분은 아닐 겁니다!
+HINT_MAGNO_POS|All	~3자력 능력~~을 가진 캐릭터로 [[SPECIAL]] 키를 길게 눌러 ~3자성 레고 오브젝트~~를 조작하세요.
+HINT_MAGNO_NEG|All	~3자성 레고 오브젝트~~를 조작하려면 ~3자력 능력~~이 필요합니다.
+HINT_PREOSCORP|All	~2그린 고블린~~이 ~0오스코프~~로 들어가는 모습이 포착되었습니다. 그곳으로 가서 놈을 찾고 ~0코스믹 브릭~~을 되찾아 주세요...
+HINT_PICKUP|All	[[SPECIAL]] 키를 눌러 아이템을 집으세요.
+HINT_11A_TOXICIMMUNE|All	~2헐크~~는 이 독성 폐기물을 건널 수 있습니다...
+HINT_INVENTORY|All	현재 들고 있는 ~0아이템~~은 ~7캐릭터 아이콘~~ 아래에 표시됩니다.
+HINT_TAG|All	[[TAG]] 키를 눌러 캐릭터를 교체하세요.
+HINT_PRENYPOWERPLANT1|All	매그니토와... 제 입으로 이런 말을 하게 될 줄은 몰랐지만... ~0자유의 여신상~~을 추적하려면 비행기가 필요합니다!
+HINT_PRENYPOWERPLANT2|All	~0자유의 여신상~~으로 갈 헐크 전용 방호 탈것을 준비해 두었습니다. 그곳에서 ~6울버린~~이 합류할 겁니다.
+HINT_PRETHERAFT1|All	대체 누가 ~0래프트~~에 침입하려는 걸까요? 당장 가서 확인해 보세요!
+HINT_TURBOFLYING|All	비행 중 [[JUMP]] 키를 빠르게 두 번 누르면 ~2더 빠르게 비행~~합니다!
+HINT_MK42_STARK|All	[[SPECIAL]] 키를 길게 눌러 마크 42의 레이저로 골드 레고 오브젝트를 녹이세요.
+HINT_PREDOOMSHOWDOWN1|All	판타스틱 포... 즉시 ~4헬리캐리어~~로 와 주세요. 통신으로 설명할 수는 없지만 상황이 심각합니다. 최대한 빨리 도착해 주세요.
+HINT_COULSON_LEVELCONSOLE|All	완료한 미션은 언제든 헬리캐리어 지휘 센터에서 다시 플레이할 수 있다는 걸 기억하세요.
+HINT_PREASTEROIDMSPACE1|All	스타크 씨, 제트기 성능이 말만큼 뛰어나길 바랍니다. 궤도로 올라간 악당들을 추적해 주세요.
+HINT_BIGFIG_BUILD_NEG|All	~2헐크~~ 같은 대형 피규어는 레고 오브젝트를 조립할 수 없습니다.
+HINT_DEBRIS_PICKUP_POS|All	~2헐크~~ 같은 대형 피규어는 [[SPECIAL]] 키를 길게 눌러 땅을 뜯어낼 수 있습니다.
+HINT_SILVER_LEGO_POS|All	~6아이언맨~~으로 [[ACTION]] 키를 길게 눌러 ~0실버 레고~~ 오브젝트를 조준하세요.
+HINT_CRACKED_LEGO_POS|All	대형 피규어는 [[ACTION]] 키를 눌러 ~2금 간 레고 벽~~을 부술 수 있습니다.
+HINT_PREHYDRA1|All	~4아크 리액터~~ 신호를 추적 중이지만 정확한 위치를 잡는 데 시간이 걸립니다. ~5금융 지구~~ 쪽에서 오는 것 같군요...
+HINT_CRACKED_LEGO_NEG|All	~2금 간 레고 벽~~은 대형 피규어만 부술 수 있습니다.
+HINT_PREHYDRA2|All	좋습니다, 신호 위치를 파악했습니다... 좌표를 갱신 중입니다. ~1흔적을 따라가세요~~!
+HINT_TWIN_GRAPPLE_POS|All	~1스파이더맨~~ 같은 일부 캐릭터는 손잡이 두 개를 동시에 잡을 수 있습니다. [[ACTION]] 키를 길게 눌러 둘 다 조준하세요.
+HINT_PREHYDRA3|All	방금 좌표는 취소하세요... 누가 모니터에 샤와르마 소스를 쏟았군요! 지금 ~1정확한 좌표~~를 다시 보내겠습니다!
+HINT_HYPER_STRENGTH_POS|All	~2헐크~~ 같은 대형 피규어로 [[SPECIAL]] 키를 연타해 ~2초록색 손잡이~~를 당기세요.
+HINT_PREHYDRA4|All	신호가 저 구역 어딘가에서 나오고 있습니다. 주변에 ~1수상한~~ 것이 없는지 살펴보세요!
+HINT_8B1_FREEZEFOUNTAIN|All	~3아이스맨~~으로 [[SPECIAL]] 키를 길게 눌러 레고 물을 얼려 단단한 구조물로 만드세요.
+HINT_HULK_LUNGE_ATTACK|All	~2헐크~~로 [[JUMP]] 키를 누른 뒤 [[ACTION]] 키를 눌러 ~2헐크 스매시~~를 사용하세요.
+HINT_HULK_RANGED_ATTACK|All	~2헐크~~로 [[SPECIAL]] 키를 눌러 ~2선더클랩 공격~~을 사용하세요.
+HINT_SPIDERMAN_SUPERHUMAN_SENSES|All	~1스파이더맨~~에게는 ~1스파이더 센스~~가 있습니다! [[SPECIAL]] 키를 눌러 숨겨진 오브젝트와 아이템을 찾아내세요.
+HINT_HUB_STARKPENTHOUSE|All	토니 스타크가 세계를 구한 기념으로 파티를 열고 있습니다. 스타크 타워 꼭대기 펜트하우스로 가 보세요!
+HINT_TECHNO_ACCESS_POS|All	지능이 높은 캐릭터는 제어 패널 옆에서 [[SPECIAL]] 키를 눌러 조작할 수 있습니다.
+HINT_PRESTARKTOWER|All	~0코스믹 브릭~~을 되찾으려면 ~1아이언맨~~이 필요합니다. ~0스타크 타워~~로 가서 슈트를 착용하세요!
+HINT_PREGALACTUS1|All	이런 날이 올 줄은 몰랐습니다... 매그니토와 어보미네이션을 호송해 닥터 둠과 합류시켜 주세요. 선택의 여지가 없습니다. 갤럭투스를 막아야 합니다!
+HINT_TECHNO_ACCESS_NEG|All	매우 지능이 높은 캐릭터만 제어 패널을 사용할 수 있습니다.
+HINT_VEHICLE_PICKUP_POS|All	~2헐크~~ 같은 대형 피규어는 [[SPECIAL]] 키를 눌러 거대한 물체를 들어 올릴 수 있습니다.
+HINT_SPIDERMAN_WALLCLIMB_NEG|All	~0특정 캐릭터~~만 ~0레고 벽~~을 기어오를 수 있습니다.
+HINT_PREDOOMTANKER1|All	로키와 닥터 둠이 바다 쪽으로 이동 중입니다. ~0코스믹 브릭~~을 더 찾으려는 모양이군요. 날아가서 그들을 찾아주세요...
+HINT_SPIDERMAN_WALLCLIMB_POS|All	~1스파이더맨~~은 ~1레고 벽~~을 기어오를 수 있습니다.
+HINT_WALLCUT_POS|All	~6아이언맨~~은 레이저로 특정 벽을 절단할 수 있습니다. [[SPECIAL]] 키를 눌러 사용하세요.
+HINT_SPIDERMAN_SWING_POS|All	~1거미줄을 쓰는 캐릭터~~로 점프 중 [[JUMP]] 키를 눌러 ~0웹 스윙~~하세요.
+HINT_HULK_ANIMAGUS|All	~5브루스 배너~~ 상태에서 [[TAG]] 키를 길게 누르면 ~2인크레더블 헐크~~로 변신합니다!
+HINT_PREXMANSION1|All	엑스맨, 들립니까? 센서 감지 결과 ~0엑스맨션~~이 공격받고 있습니다! 이 메시지를 받으면 즉시 그곳으로 출동하세요!
+HINT_HULK_ABOMINATION|All	대형 피규어는 대형 피규어로만 맞설 수 있습니다! ~2헐크~~로 공격해 보세요.
+HINT_BOUNCE|All	~2튕겨 오를 때~~ [[JUMP]] 키를 길게 누르면 더 높이 점프합니다!
+HINT_HULK_ABOMINATION_2|All	표시되는 버튼 순서대로 눌러 ~6어보미네이션~~을 쓰러뜨리세요!
+HINT_SANDMAN_HANDS|All	~6샌드맨~~의 손에 던질 물건을 찾으세요. 근처에 무거운 물체가 있을 겁니다.
+HINT_VEHICLEFUN|All	~6탈것~~을 운전할 때 [[L1]] 키를 눌러 특수 기능을 사용하세요. 일부 탈것은 [[R1]] 키로 ~2부스트~~할 수도 있습니다!
+HINT_STARK_SIGN|All	전기를 차단할 방법을 찾으세요.
+HINT_VEHICLECONTROLS|All	~6탈것~~을 조종할 때 [[JUMP]] 키로 ~2전진~~, [[SPECIAL]] 키로 ~1후진~~합니다. ([[R2]] 및 [[L2]] 키도 사용할 수 있습니다.)
+HINT_SANDMAN_BOSS_1|All	~6샌드맨~~은 몸이 굳었을 때만 공격할 수 있습니다. 모래에 섞을 만한 것을 찾으세요.
+HINT_PARACHUTE|All	~0뉴욕 시티~~ 상공에서 낙하할 때 [[SPECIAL]] 키를 누르면 ~3낙하산~~을 펼쳐 천천히 내려옵니다.
+HINT_SHIELD_WALLPLUG_NEG|All	~1방패 스위치~~를 작동하려면 ~1캡틴 아메리카~~의 방패가 필요합니다.
+HINT_HELICARRIERSHOPS|All	~4[[S.H.I.E.L.D.]] 헬리캐리어~~로 돌아가면 ~0캐릭터 상점~~, ~0커스터마이저~~ 등 다양한 기능을 이용할 수 있습니다.
+HINT_SHIELD_WALLPLUG_POS|All	~1캡틴 아메리카~~로 [[ACTION]] 키를 길게 눌러 ~1방패 스위치~~를 조준한 뒤 놓아 방패를 던지세요.
+HINT_DEADPOOLROOM|All	치트를 사용하거나 코믹북을 보려면 ~4[[S.H.I.E.L.D.]] 헬리캐리어~~의 ~1데드풀의 방~~에 들르는 걸 잊지 마세요!
+HINT_SHIELD_NEG|All	광선 공격을 반사하려면 ~1캡틴 아메리카~~의 방패가 필요합니다.
+HINT_ANTMAN_NEG|All	~1앤트맨~~만 몸을 축소해 이 통로를 지나갈 수 있습니다.
+HINT_SHIELD_POS|All	~1캡틴 아메리카~~로 [[SPECIAL]] 키를 눌러 방패로 광선을 반사하세요.
+HINT_ANTMAN_POS|All	~1앤트맨~~으로 [[SPECIAL]] 키를 길게 눌러 몸을 축소하세요!
+HINT_HUMANTORCH_ICEMELT_POS|All	~7휴먼 토치~~로 [[SPECIAL]] 키를 길게 눌러 ~7화염 방사~~로 ~0레고 얼음~~을 녹이세요.
+HINT_HUMANTORCH_ICEMELT_NEG|All	화염 능력 캐릭터만 ~0레고 얼음~~을 녹일 수 있습니다.
+HINT_DEFLECTAIM|All	[[PADUP]]으로 ~1광선~~을 목표물에 조준하세요!
+HINT_ELEC_NEG|All	~0전기 능력~~을 가진 캐릭터만 ~0전기 패널~~을 충전할 수 있습니다.
+HINT_THOR_CHARGEUP|All	~0토르~~는 [[SPECIAL]] 키를 길게 눌러 몸에 ~0전기~~를 충전할 수 있습니다.
+HINT_2B_MRFGLIDE_POS|All	~4미스터 판타스틱~~은 이 틈을 건널 수 있습니다. [[JUMP]] 키로 점프한 뒤 다시 [[JUMP]] 키를 눌러 활공하세요.
+HINT_THOR_ELEC_POS|All	~0토르~~가 충전된 상태에서 [[SPECIAL]] 키를 길게 누르면 ~0전기 광선~~을 발사합니다.
+HINT_WOLVERINE_SUPERHUMAN_SENSES|All	~6울버린~~으로 [[SPECIAL]] 키를 눌러 ~6초인적 감각~~으로 숨겨진 오브젝트를 찾아내세요.
+HINT_WOLVERINE_CLIMB|All	~6울버린~~은 클로로 ~6레고 벽~~을 기어오를 수 있습니다.
+HINT_7A_ESCAPE|All	천문대에 갇혔습니다. 빠져나갈 방법을 찾으세요...
+HANGAR|All	격납고
+HINT_7A_HAMMER_THROW|All	~0토르~~로 [[ACTION]] 키를 길게 눌러 ~0금 간 레고 벽~~을 조준하세요.
+HINT_7B_FLY_TO_LOKI|All	~2로키~~에게 가려면 비행 가능한 캐릭터를 사용해야 합니다!
+HINT_7C_HAMMER_DESTROYER|All	이제 ~0토르~~의 망치로 ~0디스트로이어~~를 공격하세요.
+HINT_7C_FIND_LOKI|All	~6울버린~~으로 [[SPECIAL]] 키를 눌러 ~6초인적 감각~~으로 진짜 ~2로키~~를 찾아내세요.
+HINT_7C_DEFLECT_LASER|All	~1캡틴 아메리카~~로 ~1방패 받침대~~에서 [[SPECIAL]] 키를 눌러 ~0디스트로이어~~의 공격을 반사하세요.
+HINT_STORMFIRE|All	~0스톰~~으로 불 위를 날아 지나가면 불을 끌 수 있습니다.
+HINT_CYCLOPSGOLD|All	사이클롭스로 [[SPECIAL]] 키를 길게 눌러 옵틱 블래스트로 골드 레고 오브젝트를 폭발할 때까지 가열하세요.
+HINT_STORMCHARGE|All	스톰으로 [[SPECIAL]] 키를 길게 눌러 번개를 충전하세요.
+HINT_STORMELECUSE|All	스톰이 충전된 뒤 [[SPECIAL]] 키를 길게 눌러 전원 소켓에 전기를 발사하세요.
+HINT_JEANGREY_MINDCONTROL|All	진 그레이는 [[SPECIAL]] 키를 눌러 특정 캐릭터의 정신을 조종할 수 있습니다.
+HINT_STEALTH_POS|All	[[SPECIAL]] 키를 눌러 ~9블랙 위도우~~의 은신 장치를 사용하세요.
+HINT_SHIELDFIRE_POS|All	[[SPECIAL]] 키를 눌러 캡틴 아메리카의 방패를 장착하고 레고 불길을 걸어 지나가 불을 끄세요.
+HINT_STEALTH_NEG|All	~9블랙 위도우~~는 은신 장치로 보안 카메라를 피할 수 있습니다.
+HINT_COSMIC_NEG|All	파워 코스믹 능력을 가진 캐릭터만 코스믹 레고 블록으로 오브젝트를 조립할 수 있습니다.
+HINT_INVISIBLEWOMAN_INVISIBILITY|All	인비저블 우먼으로 [[SPECIAL]] 키를 눌러 투명화하세요.
+HINT_COSMIC_POS|All	파워 코스믹 능력을 가진 캐릭터로 [[SPECIAL]] 키를 길게 눌러 코스믹 레고 블록을 조립하세요.
+HINT_HUMANTORCH_FLIGHT|All	~7휴먼 토치~~로 [[JUMP]] 키를 눌러 점프한 뒤 다시 [[JUMP]] 키를 눌러 비행하세요.
+HINT_BLACKWIDOW_INVISIBILITY|All	블랙 위도우는 특수 은신 장치를 갖고 있습니다. [[SPECIAL]] 키를 눌러 투명해지세요.
+HINT_THOR_FLIGHT|All	~0토르~~로 [[JUMP]] 키를 눌러 점프한 뒤 다시 [[JUMP]] 키를 눌러 비행하세요.
+HINT_7A_LOKI_TRAP|All	~2로키~~가 영웅 한 명을 가두었습니다! 어서 다른 캐릭터로 공격하세요!
+HINT_7A_CRACKED_LEGO|All	~0토르~~로 [[ACTION]] 키를 길게 눌러 문의 금 간 부분을 조준하고 망치를 던지세요!
+HINT_SWORDSWITCH_POS|All	[[SPECIAL]] 키를 눌러 ~0클로 스위치~~를 작동하세요.
+HINT_SWORDSWITCH_NEG|All	특정 캐릭터만 ~0클로 스위치~~를 작동할 수 있습니다.
+HINT_WOLVERINE_DIG_POS|All	~6울버린~~으로 특정 지점에서 [[SPECIAL]] 키를 눌러 클로로 땅을 파세요.
+HINT_DIG_NEG|All	특정 지점을 파려면 클로가 있는 캐릭터가 필요합니다.
+HINT_VENOM_SWING_POS|All	~0베놈~~으로 점프 중 [[JUMP]] 키를 눌러 ~0웹 스윙~~하세요.
+HINT_HUMANTORCH_WALLCUT_POS|All	~7휴먼 토치~~로 [[SPECIAL]] 키를 길게 눌러 골드 레고 윤곽을 불꽃으로 절단하세요.
+HINT_WALLCUT_NEG|All	화염 능력 캐릭터만 골드 레고 윤곽을 절단할 수 있습니다.
+HINT_WET_SAND|All	이 모래 벽을 약화시키려면 물을 적셔야 합니다...
+HINT_BANNER_CLIMB_POS|All	~2헐크~~는 너무 무거워 올라갈 수 없습니다! [[TAG]] 키를 길게 눌러 ~5브루스 배너~~로 변신하세요!
+HINT_BANNER_CLIMB_NEG|All	~2헐크~~가 저 급수탑에 닿을 수만 있다면... [[TAG]] 키를 눌러 ~2헐크~~로 교체하세요.
+HINT_SUPERHUMAN_SENSES_NEG|All	이 구역의 숨겨진 오브젝트를 찾으려면 ~0초인적 감각~~을 가진 캐릭터를 사용해 보세요.
+HINT_WALL_CUT_POS|All	열선 광선 공격이 가능한 캐릭터는 [[SPECIAL]] 키를 길게 눌러 골드 레고 벽을 절단할 수 있습니다.
+HINT_ICEBEAM|All	얼음 능력 캐릭터로 [[SPECIAL]] 키를 길게 눌러 냉기 광선으로 레고 불을 끄세요.
+HINT_PREBAXTER1|All	여러분, 즉시 백스터 빌딩으로 돌아와 주세요. 퓨리 국장님이 코스믹 브릭에 대한 정보를 최대한 모아 오라고 하셨습니다.
+HINT_COMMANDCENTRE|All	헬리캐리어 지휘 센터에 오신 것을 환영합니다.
+HINT_LAB|All	헬리캐리어 연구실에 오신 것을 환영합니다.
+HINT_DEADPOOLSROOM|All	데드풀의 방에 오신 것을 환영합니다.
+HINT_DETENTIONCENTRE|All	구금 센터에 오신 것을 환영합니다.
+HINT_MEDBAY|All	의무실에 오신 것을 환영합니다.
+HINT_HUB_SPECIAL_EVENT_TRIGGERED|All	~1사건~~이 발생했다는 신고가 들어왔습니다. 시간이 있다면 지도의 ~1붉은 구역~~으로 가서 도와주세요!
+HINT_GOLDLEGO_POS|All	~6골드 레고~~ 오브젝트는 계속 가열하면 폭발합니다.
+HINT_GOLDLEGO_NEG|All	~6골드 레고~~ 오브젝트를 파괴하려면 열기 공격이 필요합니다.
+HINT_MINDCONTROL_NEG|All	~6진 그레이~~는 ~5염력 능력~~으로 특정 인물의 정신을 조종할 수 있습니다.
+HINT_LOCOMOTE_POS|All	[[SPECIAL]] 키를 길게 눌러 특정 레고 블록을 자유롭게 들어 옮기세요.
+HINT_LOCOMOTE_NEG|All	~6진 그레이~~는 ~5능력~~으로 특정 레고 구조물을 재조립할 수도 있습니다.
+HINT_IRONMAN_UNIBEAM_POS|All	~6아이언맨~~으로 [[SPECIAL]] 키를 길게 눌러 ~6유니빔 공격~~을 충전하세요.
+HINT_IRONMAN_FLIGHT|All	특정 캐릭터는 [[JUMP]] 키로 점프한 뒤 다시 [[JUMP]] 키를 눌러 비행할 수 있습니다.
+HINT_IRONMAN_LAND|All	비행 중 [[JUMP]] 키를 길게 누르면 상승, [[SPECIAL]] 키를 길게 누르면 하강합니다. [[SPECIAL]] 키를 빠르게 두 번 누르면 착지합니다.
+HINT_7C_BUILD_SHIELD|All	~0디스트로이어~~에 맞서 싸울 수 있도록 조립할 만한 것을 찾으세요.
+HINT_DB_VACUUM|All	진공청소기로 쓰레기 더미 3곳을 치우세요. [[JUMP]] 키로 전진, [[SPECIAL]] 키로 후진합니다.
+HINT_VEHICLECALLIN_RETURN_TO|All	~3탈것 호출 지점~~을 사용하면 ~4[[S.H.I.E.L.D.]] 헬리캐리어~~로 즉시 돌아갈 수 있습니다.
+HINT_SILVER_HAWKEYE_POS|All	[[ACTION]] 키를 길게 눌러 ~0실버 레고~~ 오브젝트를 조준하고, 놓아서 ~0폭발 화살~~을 발사하세요.
+HINT_HUB_VEHICLES|All	~6탈것~~마다 ~2속도와 능력~~이 다릅니다. 경주나 도전 과제에서 막히면 다른 탈것을 사용해 보세요!
+HINT_SILVER_HAWKEYE_NEG|All	[[TAG]] 키를 눌러 ~5호크아이~~로 교체하면 ~0폭발 화살~~로 ~0실버 레고~~ 오브젝트를 파괴할 수 있습니다.
+HINT_ARROW_HAWKEYE_POS|All	[[ACTION]] 키를 길게 눌러 ~1화살 소켓~~을 조준한 뒤 놓아 화살을 꽂으세요.
+HINT_HUB_REPLAY|All	완료한 스테이지는 ~5지도~~에서 선택해 다시 플레이할 수 있습니다. [[SELECT]] 키를 눌러 지도를 여세요.
+HINT_HULK_THROWOBJECTS|All	~2헐크~~로 [[ACTION]] 키를 누르면 물체를 던지고, [[SPECIAL]] 키를 누르면 내리칩니다.
+HINT_ARROW_HAWKEYE_NEG|All	~5호크아이~~는 ~1화살 소켓~~에 화살을 쏘아 건널 수 있는 길을 만들 수 있습니다.
+HINT_HUB_EVENTUNLOCKS|All	스토리를 진행할수록 뉴욕 시티에 더 많은 이벤트가 열립니다. [[SELECT]] 키를 눌러 지도에서 ~5새 이벤트~~를 확인하세요!
+HINT_BUILDITS|All	[[SPECIAL]] 키를 길게 눌러 레고 블록으로 오브젝트를 조립하세요.
+HINT_TWIRL_BLACKWIDOW_POS|All	꽂힌 화살로 점프한 뒤 [[JUMP]] 키를 눌러 다음 화살로 건너뛰세요.
+HINT_TWIRL_BLACKWIDOW_NEG|All	~9블랙 위도우~~는 곡예 능력으로 꽂힌 화살에 매달려 이동할 수 있습니다.
+HINT_HYPER_STRENGTH_NEG|All	~2헐크~~ 같은 대형 피규어만 ~2초록색 손잡이~~를 당길 수 있습니다.
+HINT_WALLJUMP_POS|All	곡예 능력이 있는 캐릭터는 이 레고 벽 사이를 박차고 올라 높은 곳으로 이동할 수 있습니다.
+HINT_HULK_ANIMAGUS_BANNER|All	~2헐크~~ 상태에서 [[TAG]] 키를 길게 누르면 ~5브루스 배너~~로 돌아올 수 있습니다.
+HINT_GRAPPLE_HAWKEYE_POS|All	[[SPECIAL]] 키를 눌러 문 손잡이에 로프를 발사해 당겨 여세요.
+HINT_SPIDERMAN_SWING_GUIDE|All	[[JUMP]] 키를 길게 누르면 더 높이 ~0웹 스윙~~하고, [[SPECIAL]] 키를 누르면 내려옵니다.
+HINT_GRAPPLE_HAWKEYE_NEG|All	~5호크아이~~는 로프 화살로 레고 손잡이를 당길 수 있습니다.
+HINT_SILVER_LEGO_NEG|All	~6아이언맨~~은 로켓으로 ~0실버 레고~~ 오브젝트를 파괴할 수 있습니다.
+HINT_SPIDERMAN_GRAPPLE_POS|All	~1스파이더맨~~은 거미줄로 손잡이를 당길 수 있습니다. 가까이 다가가 [[SPECIAL]] 키를 누르세요.
+HINT_SPIDERMAN_GRAPPLE_NEG|All	~1거미줄을 쓰는 캐릭터~~만 이런 손잡이를 거미줄로 당길 수 있습니다.
+HINT_BEAMATTACK|All	~1광선 공격~~이 가능한 캐릭터는 레고 오브젝트를 빠르게 파괴하는 데 유용합니다...
+HINT_NAVREMINDER|All	~4안내 홀로그램~~을 따라 다음 목적지로 이동하세요. 경로는 ~5미니맵~~에도 표시됩니다.
+HINT_HUBQUESTS|All	~0뉴욕 시티~~를 탐험하며 ~1곤란에 처한 시민~~들을 도와 보상을 얻으세요!
+HINT_FANTASTICSLURP_NEG|All	~4미스터 판타스틱~~은 ~3통풍구~~ 사이로 빠져나가 다른 구역으로 이동할 수 있습니다.
+HINT_FREEZE|All	~3얼음 능력 캐릭터~~만 물을 얼릴 수 있습니다.
+HINT_FANTASTICSLURP_POS|All	~4미스터 판타스틱~~으로 [[SPECIAL]] 키를 눌러 ~3통풍구~~를 통과하세요.
+HINT_HUBFLYING|All	뉴욕 시티에서 비행 중 [[JUMP]] 키를 길게 눌러 전진하고 커서를 움직여 방향을 바꾸세요.
+HINT_FANTASTICTRANSFORM_POS|All	~3판타스틱 4~~ 패널에서 [[SPECIAL]] 키를 눌러 몸을 변형해 유용한 장치로 바꾸세요.
+HINT_GLIDE_NEG|All	~4미스터 판타스틱~~은 다른 캐릭터가 건너지 못하는 넓은 틈을 ~2활공~~해 건널 수 있습니다.
+HINT_GLIDE_POS|All	[[JUMP]] 키로 점프한 뒤 [[JUMP]] 키를 길게 눌러 틈을 ~2활공~~해 건너세요.
+HINT_UAV|All	이쪽에서 흥미로운 반응이 포착되었습니다...
+HINT_SKYDIVESTART|All	~4다이빙 플랫폼~~에서 [[JUMP]] 키를 눌러 도시로 뛰어내리세요!
+HINT_PREBAXTERSTART|All	~4안내 홀로그램~~을 따라 다이빙 플랫폼으로 가세요!
+HINT_PREXASGARD1|All	~0바이프로스트~~ 입구에서 누군가 여러분을 기다리고 있습니다. 누군지 짐작하시겠죠... 어서 가서 만나 보세요.
+HINT_SKYDIVESPEED|All	스카이다이빙 중 [[JUMP]] 키를 길게 누르면 가속하고, [[SPECIAL]] 키를 길게 누르면 감속합니다.
+HINT_ROPESWING|All	로프에 매달린 상태에서 [[PADLEFT]] 또는 [[PADRIGHT]]를 길게 눌러 ~3흔드세요~~.
+FREEPLAYONLY|All	프리 플레이 전용

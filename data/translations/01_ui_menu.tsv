@@ -1,0 +1,688 @@
+# KEY(LABEL|PLATFORM)	KOREAN
+PC_MAPROTATE|PC	지도 회전
+YANCYSTREET|All	얀시 스트리트
+CHEAT_SCOREX10|All	스터드 x10
+FEAST|All	F.E.A.S.T.
+LEVEL2_BAXTER|All	타임스 스퀘어 대격돌
+CHEAT_EXTRAHEARTS|All	추가 하트
+STARKTOWER|All	스타크 타워
+LEVEL3_OSCORP|All	오스코프 연구실 잠입
+CHEAT_CHARTOKEN_DETECTOR|All	캐릭터 토큰 감지기
+OSCORP|All	오스코프
+LEVEL4_RAFT|All	래프트 교도소 대소동
+CHEAT_REGENERATE_HEARTS|All	하트 자동 회복
+SANCTUMSANCTORUM|All	생텀 생토럼
+LEVEL5_STARK|All	재부팅, 슈트 업
+CHEAT_FASTBUILD|All	빠른 조립
+BAXTERBUILDING|All	백스터 빌딩
+LEVEL6_HYDRA|All	레드 스컬 추적 작전
+FOGWELLSGYM|All	포그웰 체육관
+LEVEL8_XMANSION|All	저거너트와 엑스맨션
+HORIZONLABS|All	호라이즌 랩스
+LEVEL9_CASTLE|All	닥터 둠의 성으로
+CIRCUS|All	서커스
+LEVEL10_DOOM|All	가라앉는 불길한 예감
+HELLFIRECLUB|All	헬파이어 클럽
+LEVEL11_PPLANT|All	자유의 여신상 쟁탈전
+NELSONMURDOCK|All	넬슨 앤 머독
+LEVEL12_ISLAND|All	소행성 M의 비밀
+EMPIRESTATEUNIVERSITY|All	엠파이어 스테이트 대학교
+LEVEL13_SPACE|All	매그니토와의 대결
+FISKTOWER|All	피스크 타워
+LEVEL14_SHOWDOWN|All	전망 좋은 둠의 요새
+REPTOPIA|All	파충류관
+LEVEL15_GALACTUS|All	선한 놈, 나쁜 놈, 배고픈 놈
+AVENGERSMANSION|All	어벤져스 맨션
+RAFT|All	래프트
+XMANSION|All	엑스맨션
+THEDAILYBUGLE|All	데일리 뷰글
+MARVELCOMICSHQ|All	마블 코믹스 본사
+CENTRALSTATION|All	그랜드 센트럴 역
+THERAFTFERRYPORT|All	래프트 페리 선착장
+SCRAPYARD|All	폐차장
+LIBERTYISLAND|All	리버티 섬
+SHIELDHELICARRIER|All	[[S.H.I.E.L.D.]] 헬리캐리어
+RACEFAIL|All	다시 도전하세요!
+LEVEL1_GRANDCENTRAL|All	샌드 센트럴 역
+TRUEHERO|All	트루 빌리버
+STATUS_BONUS|All	보너스 스테이지 잠금 해제
+BUY|All	구매
+CONTINUESTORY|All	다음에 계속...
+LEVEL_1BANK|All	짜릿한 은행 털이
+LEVEL_2FISK|All	피스크 타워 소동
+THANKS_FOR_PLAYING|All	플레이해 주셔서 감사합니다!
+LEVEL_3Raft|All	체스판의 스릴
+LEVEL_4GYM|All	주먹을 들어라
+LEVEL_5BUGLE|All	데일리 뷰글 대청소
+LM_KILLIAN|All	알드리치 킬리언
+QUIT_TO_HUB|All	뉴욕 시티로 돌아가기
+LEVEL_6CIRCUS|All	스턴트 쇼의 반전
+LEVEL_8REPT|All	파충류 대소동
+LEVEL_9JOTEN|All	형제들의 요툰헤임
+MARVEL_DEMO|All	데모 플레이
+LEVEL_10HQ|All	더 이상 말할 필요 없지
+LEVEL_13STARK|All	하우스 파티 프로토콜
+LEVEL_14SANCTUM|All	위험한 닥터 스트레인지
+CHEAT_CHRISTMAS|All	축제 모자
+CHEAT_MINIMIZE_CHARACTERS|All	미니 캐릭터
+CHEAT_COLLECTGHOSTSTUDS|All	고스트 스터드 수집
+MEDICALBAY|All	의무실
+CHEAT_GOLDBRICK_DETECTOR|All	골드 브릭 감지기
+INTELLIGENCECENTRE|All	정보 센터
+DEADPOOLSROOM|All	데드풀의 방
+LABORATORY|All	연구실
+CONTROLROOM|All	관제실
+DETENTIONCELL|All	구금실
+FINANCIALDISTRICT|All	금융 지구
+Gamora_Intro_Sub|All	가모라
+THEATERDISTRICT|All	극장가
+BROADWAY|All	브로드웨이
+YORKVILLE|All	요크빌
+INWOOD|All	인우드
+BROOKLYNBRIDGE|All	브루클린 다리
+E3_DEMO_SKYDIVE|All	스카이다이빙
+QUEENSBOROBRIDGE|All	퀸즈보로 다리
+CHELSEA|All	첼시
+DOCKYARD|All	부두
+MIDTOWN|All	미드타운
+INDUSTRIALDISTRICT|All	공업 지구
+EASTVILLAGE|All	이스트 빌리지
+LOWEREASTSIDE|All	로어 이스트 사이드
+TRIBECA|All	트라이베카
+SOHO|All	소호
+LITTLEITALY|All	리틀 이탈리아
+CHINATOWN|All	차이나타운
+UPPERWESTSIDE|All	어퍼 웨스트 사이드
+WASHINGTONHEIGHTS|All	워싱턴 하이츠
+CUST_ABILITIES|All	능력
+UPPEREASTSIDE|All	어퍼 이스트 사이드
+LIBERTYISLANDFERRYPORT|All	리버티 섬 페리 선착장
+DEADPOOL_BRICK|All	데드풀 브릭
+WESTHARLEM|All	웨스트 할렘
+EASTHARLEM|All	이스트 할렘
+FEDERALBANK|All	뉴욕 연방 은행
+COMIC_UNLOCK|All	코믹북 잠금 해제!
+JOTENHEIM|All	요툰헤임
+TIMESSQUARE|All	타임스 스퀘어
+LEGOAPITEXT_REVERSEUPDOWN|All	비행 조작 반전
+STUDENT_IN_PERIL|All	위험에 처한 스탠 리
+VEHICLE_CALL_IN_HELICARRIER|All	헬리캐리어로 돌아가기
+VEHICLE_CALL_IN_VEHICLE_GRID|All	탈것
+VEHICLE_CALL_IN_CHARACTER_|All	캐릭터
+SETDESTINATION|All	목적지 설정
+CANCELDESTINATION|All	목적지 취소
+TRAVELTO|All	지역으로 이동
+REPLAY|All	다시 플레이
+QUESTUNLOCKED|All	퀘스트 잠금 해제
+LM_Axel|All	악셀 알론소
+LM_JoeQ|All	조 퀘사다
+LM_StanHQ|All	스탠 리
+LM_HQIntro|All	벌처와... 하워드 더 덕?
+LM_TomB|All	톰 브리부트
+LM_JUGGERNAUT|All	저거너트
+LM_ICEMAN|All	아이스맨
+LM_TOAD|All	토드
+LM_STORM|All	스톰
+LM_PYRO|All	파이로
+LM_SABRETOOTH|All	세이버투스
+LM_LEADER|All	리더
+CITIZEN_IN_PERIL|All	위험에 처한 시민
+LEVEL_BONUSA|All	더 브릭 애플?
+LEVEL7_ASGARD|All	바이프로스트의 불청객
+CHEAT_CHARACTER_STUDS|All	캐릭터 스터드
+CHEAT_MINIKIT_DETECTOR|All	미니키트 감지기
+CHEAT_DISGUISES|All	변장
+CHEAT_FASTDIG|All	빠른 땅파기
+CENTRALPARK|All	센트럴 파크
+CHEAT_PERIL_DETECTOR|All	스탠 리 감지기
+COLUMBUSCIRCLE|All	콜럼버스 서클
+CHEAT_STUD_MAGNET|All	스터드 자석
+ROXXONPOWERSTATION|All	록슨 발전소
+CHEAT_SCOREX2|All	스터드 x2
+ANTMANSLAB|All	앤트맨의 연구실
+CHEAT_SCOREX4|All	스터드 x4
+EMPIRESTATEBUILDING|All	엠파이어 스테이트 빌딩
+CHEAT_SCOREX6|All	스터드 x6
+KRONOSCORPORATION|All	크로노스 사
+CHEAT_SCOREX8|All	스터드 x8
+PC_RUN|PC	달리기
+PC_SELECT_MENU|PC	메뉴 선택
+PC_SETTINGS_EFFECTS|PC	효과 설정
+PC_SETTINGS_VIDEO|PC	비디오 설정
+PC_SPECIAL|PC	특수 액션
+PC_START_PAUSE|PC	시작 / 일시정지
+PC_TAG|PC	캐릭터 교체
+PC_TOGGLE_CHAR_DOWN|PC	이전 캐릭터
+PC_TOGGLE_CHAR_UP|PC	다음 캐릭터
+PC_UP|PC	위
+CONTROLLER_INSERT|PC	컨트롤러를 연결하세요
+PC_WALK|PC	걷기
+PCSTRING_ACCEPT|PC	수락
+PCSTRING_APPLYDEFAULTS|PC	기본값으로 초기화
+PCSTRING_ASPECTRATIO|PC	화면 비율
+PCSTRING_BACK|PC	뒤로
+PCSTRING_BLOOM|PC	블룸 효과
+PCSTRING_CANCEL|PC	취소
+PCSTRING_DECLINE|PC	거절
+PCSTRING_DOF|PC	피사계 심도
+PCSTRING_DYNAMICLIGHTQUALITY|PC	동적 광원 품질
+PCSTRING_EDGEAA|PC	윤곽 안티앨리어싱
+PCSTRING_EFFECTSSETTINGS|PC	효과 설정
+PCSTRING_FROMSCREENRES|PC	화면 해상도 기준
+PCSTRING_FSAA|PC	전체 화면 안티앨리어싱
+PCSTRING_FSAA_EXTERNAL|PC	외부 설정 사용
+PCSTRING_HIGH|PC	높음
+PRESS_START_P1_KEY|PC	F1 키를 눌러 시작
+PCSTRING_HIRESASSETS|PC	향상된 그래픽
+PRESS_START_P2_KEY|PC	F2 키를 눌러 시작
+PCSTRING_LOW|PC	낮음
+PCSTRING_MEDIUM|PC	보통
+PCSTRING_MUSTRESTART|PC	변경 사항을 적용하려면 게임을 다시 시작해야 합니다!
+PCSTRING_NO|PC	아니오
+PCSTRING_OFF|PC	꺼짐
+PCSTRING_OK|PC	확인
+PCSTRING_ON|PC	켜짐
+PCSTRING_QUIT|PC	종료
+PCSTRING_QUITKIOSKDEMO|PC	데모 메뉴로 나가기
+PCSTRING_QUITWINDOWS|PC	Windows로 나가기
+PCSTRING_REFRESHRATE|PC	주사율
+PCSTRING_RESUME|PC	계속하기
+PCSTRING_RETURNTOGAME|PC	게임으로 돌아가기
+PCSTRING_REVERT|PC	되돌리기
+PCSTRING_SCREEN_RES|PC	화면 해상도
+PCSTRING_SHADOWS|PC	그림자
+PCSTRING_SPEEDBLUR|PC	모션 블러
+PCSTRING_SSAO|PC	앰비언트 오클루전
+PCSTRING_TEXTUREQUALITY|PC	텍스처 품질
+PCSTRING_USECURRENTSETTINGS|PC	현재 디스플레이 모드 사용
+PCSTRING_VERTICALSYNC|PC	수직 동기화
+PCSTRING_VIDEOSETTINGS|PC	비디오 설정
+PCSTRING_YES|PC	예
+PC_HATU|PC	방향키 위
+PC_HARR|PC	방향키 오른쪽
+PC_HATD|PC	방향키 아래
+PC_HATL|PC	방향키 왼쪽
+PC_BUTTON|PC	버튼
+PC_LOW|PC	낮음
+PC_HIGH|PC	높음
+PRESS_START_TITLES|PC	아무 키나 버튼을 눌러 시작하세요
+PC_ANLGDS|PC	아날로그 %d (%s)
+PC_XAX|PC	X축
+PC_YAX|PC	Y축
+PC_ZAX|PC	Z축
+PC_XROT|PC	X 회전
+PC_YROT|PC	Y 회전
+PC_ZROT|PC	Z 회전
+PC_LSTKL|PC	왼쪽 스틱 왼쪽
+PC_LSTKR|PC	왼쪽 스틱 오른쪽
+PC_LSTKU|PC	왼쪽 스틱 위
+PC_LSTKD|PC	왼쪽 스틱 아래
+PC_RSTKL|PC	오른쪽 스틱 왼쪽
+PC_RSTKR|PC	오른쪽 스틱 오른쪽
+PC_RSTKU|PC	오른쪽 스틱 위
+PC_RSTKD|PC	오른쪽 스틱 아래
+PC_BUTY|PC	Y 버튼
+PC_BUTB|PC	B 버튼
+PC_BUTA|PC	A 버튼
+PC_BUTX|PC	X 버튼
+PC_LSHOULD|PC	왼쪽 범퍼
+PC_RSHOULD|PC	오른쪽 범퍼
+PC_LTRIG|PC	왼쪽 트리거
+PC_RTRIG|PC	오른쪽 트리거
+PCSTRING_PATCHINSTALLER1|PC	패치 설치 프로그램
+PC_LTHUMBSTK|PC	왼쪽 엄지 스틱
+PC_SHOWMAP|PC	지도 보기
+PCSTRING_PATCHINSTALLER2|PC	패치가 성공적으로 설치되었습니다
+PC_RTHUMBSTK|PC	오른쪽 엄지 스틱
+PCSTRING_PATCHINSTALLER3|PC	패치 설치에 실패했습니다
+PC_START|PC	시작
+PCSTRING_VERYHIGH|PC	매우 높음
+PC_BACK|PC	뒤로
+PC_MOUSEX|PC	마우스 X
+PC_MOUSEY|PC	마우스 Y
+PC_MOUSEZ|PC	마우스 Z
+PC_MOUSEL|PC	마우스 왼쪽
+PC_MOUSEU|PC	마우스 위
+PC_MOUSEWD|PC	마우스 휠 아래
+PC_MOUSER|PC	마우스 오른쪽
+PC_MOUSED|PC	마우스 아래
+PC_MOUSEWU|PC	마우스 휠 위
+PC_MOUSELB|PC	마우스 왼쪽 버튼
+PC_MOUSERB|PC	마우스 오른쪽 버튼
+PC_MOUSEMB|PC	마우스 가운데 버튼
+PC_MOUSEB|PC	마우스 버튼 %d
+PC_NOINPUT|PC	입력 없음
+PC_CTRLNOSUP|PC	지원되지 않는 컨트롤러
+PC_NOTENBUT|PC	버튼 수가 부족합니다
+PC_MUSTCONF|PC	이 항목들을 설정해야 합니다
+PC_MUSTCONFALL|PC	모든 항목을 설정해야 합니다
+PC_POVU|PC	POV 위
+PC_POVR|PC	POV 오른쪽
+PC_POVD|PC	POV 아래
+PC_POVL|PC	POV 왼쪽
+PC_ENABLED|PC	사용
+NETWORK_SETTINGS|PC	Games For Windows LIVE 설정
+PC_JPCORNERFIX|PC	스틱 범위 보정
+PCSTRING_SHADERQUALITY|PC	셰이더 품질
+PCSTRING_QUITFINDER|PC	Finder로 나가기
+PCSTRING_PLEASEWAITCOMPILINGSHADERS|PC	잠시 기다려 주세요, 셰이더를 업데이트하는 중입니다...
+PCSTRING_SHADOWQUALITY|PC	그림자 품질
+PCSTRING_QUITONLIVE|PC	OnLive로 나가기
+PC_ACTION|PC	액션
+PC_ADJUST_CURSER_WITH_JOY|PC	커서 이동: 위-[[padup]] / 아래-[[paddown]] / [[circle]]-뒤로
+PC_ADJUST_DEADZONE|PC	데드존 조절
+PC_ADJUST_DEADZONE_JOY|PC	조이패드 데드존
+PC_ADJUST_JOYDEADZONE_WITH_JOY|PC	[[padleft]]/[[padright]] 키로 조이패드 데드존을 조절하세요. (ESC로 취소)
+PC_ADJUST_MOUSESENSITIVE_WITH_JOY|PC	[[padleft]]/[[padright]] 키로 마우스 감도를 조절하세요. (ESC로 취소)
+PC_ADJUST_SENSITIVE_JOYMOUSE_WITH_JOY|PC	[[CROSS]] 키를 눌러 조이패드 또는 마우스 감도를 조절하세요
+PC_ADJUST_SENSITIVE_MOUSE|PC	마우스 감도
+PC_ADJUST_SENSITIVE_MOUSE_SETTINGS|PC	마우스 감도 조절
+PC_ADJUST_SENSITIVE_SETTINGS|PC	조이패드 / 마우스 감도
+PC_AUTOSAVE_ENABLED|PC	이제 게임 %i에 자동 저장됩니다.
+PC_BUTTON_PRESS_DEVICE|PC	선택할 장치의 키 또는 버튼을 누르세요. (ESC로 취소)
+PC_BUTTON_WAIT|PC	키/버튼 입력 대기 중... (ESC로 취소)
+PC_CONTROL_CONFIG|PC	조작 구성
+PC_CONTROL_MOUSE|PC	마우스 조작
+PCSTRING_QUITDESKTOP|PC	바탕화면으로 나가기
+PC_CONTROL_SETUP|PC	조작 설정
+PC_CONTROLLERREMOVED|PC	컨트롤러 연결이 끊어졌습니다. 다시 연결한 뒤 아무 버튼이나 눌러 게임을 계속하세요.
+PC_DELETECOMPLETE|PC	삭제 완료
+PC_DEVICE_CHANGE|PC	장치 변경
+PC_DEVICE_NOT_SELECTED|PC	선택된 장치 없음
+PC_DISABLED|PC	사용 안 함
+PC_DOWN|PC	아래
+PC_EXIT_TO_WINDOWS|PC	Windows로 나가기
+PC_FAILEDTOLOAD|PC	불러오기 실패
+PC_FAILEDTOOVERWRITE|PC	덮어쓰기 실패
+PC_FAILEDTOSAVE|PC	저장 실패
+PC_FORMATTINGCOMPLETE|PC	포맷 완료
+PC_GAMELOADING|PC	게임 불러오는 중...
+PC_GAMESAVING|PC	게임 저장 중...
+PC_JUMP|PC	점프
+PC_LEFT|PC	왼쪽
+PC_LOOK_DOWN|PC	아래 보기
+PC_CTRL1|PC	위 / 광선 반사
+PC_LOOK_LEFT|PC	왼쪽 보기
+PC_LOOK_RIGHT|PC	오른쪽 보기
+PC_LOOK_UP|PC	위 보기
+PC_MOUSE_ENABLE|PC	마우스 사용
+PC_MOVE_DOWN|PC	아래로 이동
+PC_MOVE_LEFT|PC	왼쪽으로 이동
+PC_MOVE_RIGHT|PC	오른쪽으로 이동
+PC_MOVE_UP|PC	위로 이동
+PC_NODATAAVAILABLE|PC	%s 데이터가 없습니다
+PC_NOTENOUGHSPACE|PC	게임을 저장할 드라이브 공간이 부족합니다.
+PC_PRESS_ESC_CANCEL|PC	(ESC로 취소)
+PC_PRESS_X_EDIT_MENU|PC	[[cross]] 키를 눌러 현재 메뉴 값을 변경하세요
+PC_RESET_TO_DEFAULTS|PC	기본값으로 초기화
+PC_RIGHT|PC	오른쪽
+CHALLENGE|All	도전 과제
+MAC_LOPT_LONG|All	왼쪽 Option 키
+CHALLENGE_COMPLETE|All	도전 과제 완료
+GEN_SAVE_LATER_VERSION|All	이 저장 데이터는 더 최신 버전의 %s에서 생성되었습니다. 불러오려면 최신 패치를 다운로드해 설치하세요.
+MAC_ROPT_LONG|All	오른쪽 Option 키
+COMING_SOON|All	출시 예정
+MAC_LCMD_LONG|All	왼쪽 Command 키
+CONFIRM|All	확인
+MAC_RCMD_LONG|All	오른쪽 Command 키
+CONFIRMED|All	확인됨
+MAC_FUNCTION_LONG|All	Function 키
+CONTINUE|All	계속하기
+CONTINUE_GAME|All	게임 계속하기
+CONTINUE_STORY|All	스토리 계속하기
+CONTROLLER_INSERT|All	컨트롤러를 연결하세요
+WINNER|All	승리!
+FINDOUTMORE|All	자세히 보기
+DONTSHOWAGAIN|All	다시 보지 않기
+CONTROLLER_OPTIONS|All	컨트롤러 옵션
+CROSS_CONTINUE|All	계속하기 [[CROSS]]
+CURRENT_GAME|All	현재 게임
+CUSTOMISER_CHANGECASE|All	대소문자 전환
+YES|All	예
+CUSTOMISER_CLEAR|All	지우기
+CUSTOMISER_CODE|All	코드
+CUSTOMISER_NAME|All	이름
+DEMO|All	데모
+DEMO_EXITDEMO|All	데모 종료
+DONE|All	완료
+DROPOUT|All	참여 해제
+PRESS_START_ANY_BUTTON|All	아무 버튼이나 눌러 시작하세요
+DROPOUT_GAME|All	게임에서 나가시겠습니까?
+EDIT|All	편집
+EDIT_NAME|All	이름 편집
+SHOW_CONTROLS|All	게임 조작법 보기
+EMPTY|All	비어 있음
+ENTER_CODE|All	코드 입력
+EXIT|All	나가기
+EXIT_HUB|All	스테이지 나가기
+EXIT_LEVEL|All	스테이지에서 나가시겠습니까?
+EXIT_NO_SAVE|All	스테이지 나가기
+EXIT_TO_HUB|All	스테이지에서 나가시겠습니까?
+EXTRA|All	엑스트라
+EXTRAS|All	엑스트라
+FE_EDITKICKPLAYER|All	이 작업을 진행하면 다른 플레이어가 제외됩니다. 계속하시겠습니까?
+FILENAME_BUILDER_LEVEL|All	빌더 스테이지
+CREDITS|All	크레딧
+FINAL_CHAPTER_LOCKED|All	최종 챕터 잠김
+PLAYER_N_PAUSED|All	플레이어 %d가 게임을 일시정지했습니다.
+FINISH_STORY|All	스토리 완료
+FRAMEWORK_GAME_TYPE|All	게임 유형
+FRAMEWORK_OFFLINE|All	오프라인
+FREEPLAY|All	프리 플레이
+Test1|All	Test1
+FREEPLAY_UNLOCKED|All	프리 플레이 잠금 해제
+GAME|All	게임
+GAME_SLOT|All	게임
+PCSTRING_SUREEXITTOWINDOWS|All	정말 종료하시겠습니까?
+GEN_BACK|All	뒤로
+GEN_CANCEL|All	취소
+SCREEN_CONTRAST|All	대비
+GEN_COMPLETED|All	완료됨
+OUT_NOW|All	절찬 판매 중
+GEN_CONFIRMDELETE|All	이 저장 파일을 정말 삭제하시겠습니까?
+GEN_CONFIRMDISABLESAVE|All	진행 상황을 저장하지 않고 계속하시겠습니까?
+CHAPTER|All	챕터
+GEN_CONFIRMLOAD|All	불러오시겠습니까?
+PIECES_STILL_TO_COLLECT|All	아직 수집할 조각이 남아 있습니다
+GEN_CONFIRMOVERWRITE|All	이 저장 파일에 덮어쓰시겠습니까? 기존 진행 상황이 모두 삭제됩니다.
+PLAY|All	플레이
+GOLDBRICK|All	골드 브릭
+GEN_CONFIRMSAVE|All	저장하시겠습니까?
+PLAY_BONUS|All	보너스 스테이지 플레이
+GOLDBRICKS|All	골드 브릭
+GEN_CONTINUE|All	계속하기
+PLAY_WITHOUT_SAVING|All	저장하지 않고 플레이
+GEN_CONTINUEWITHOUTLOADING|All	불러오지 않고 계속하기
+PLAYER1|All	플레이어 1
+GEN_CONTINUEWITHOUTSAVING|All	저장하지 않고 계속하기
+PLAYER2|All	플레이어 2
+NETWORK_GAME|All	네트워크 게임
+GEN_CORRUPTED|All	손상됨
+POINTS|All	점수
+GEN_CORRUPTLOAD|All	저장 파일 손상됨
+POWERBRICK|All	레드 브릭
+GEN_DELETEGAME|All	게임 삭제
+POWERUP|All	파워 업
+SAVESWITCH_SAVEANDEXIT|All	저장 후 나가기
+GEN_DELETING|All	데이터 삭제 중...
+PRESS_START_P1|All	F1 키나 아무 버튼을 눌러 시작
+GEN_DOYOUWANTTOABORT|All	저장을 취소하시겠습니까?
+PRESS_START_P2|All	F2 키나 아무 버튼을 눌러 시작
+SAVESWITCH_SAVEANDCONTINUE|All	저장 후 계속하기
+STORYMODEONLY|All	(스토리 전용)
+GEN_DOYOUWANTTOABORTFORMAT|All	포맷을 취소하시겠습니까?
+PRESS_START_SHORT|All	START 버튼을 누르세요
+SAVESWITCH_SAVEANDCONTINUE_INFO|All	이 스테이지의 진행 상황이 저장됩니다. 나중에 종료 후 돌아오면 이 체크포인트부터 이어할 수 있습니다.
+GEN_DOYOUWANTTOABORTLOAD|All	불러오기를 취소하시겠습니까?
+SAVESWITCH_CONTINUEWITHOUTSAVING_INFO|All	저장하지 않고 계속 플레이합니다. 나중에 종료하면 이 스테이지의 진행 상황이 사라집니다!
+GEN_DOYOUWANTTOSTART|All	게임을 시작하시겠습니까?
+PRESS_START_TITLES|All	START 버튼을 누르세요
+CHECKPOINT|All	체크포인트
+GEN_EMPTY|All	비어 있음
+SAVESWITCH_SAVEANDEXIT_INFO_1STLEVEL|All	이 스테이지의 진행 상황을 저장하고 게임을 종료합니다. 다시 불러오면 이 체크포인트부터 이어할 수 있습니다.
+GEN_FORMATTING|All	포맷 중...
+GEN_GAMELOADED|All	불러오기 완료
+PROGRESS_LOSS|All	마지막 저장 이후의 진행 상황이 사라집니다.
+GEN_GAMEOVERWRITING|All	데이터 덮어쓰는 중...
+GEN_GAMEOVERWRITTEN|All	덮어쓰기 완료
+GEN_GAMESAVED|All	저장 완료
+GEN_LOADGAME|All	불러오기
+GEN_NEWSAVE|All	새로 저장
+GEN_NO|All	아니오
+GEN_NOSPACE|All	공간 부족
+ONLINE_MARKETPLACE|All	Xbox Live 마켓플레이스
+GEN_OK|All	확인
+ONLINE_MARKETPLACE_NOPROFILE|All	Xbox Live 마켓플레이스에 접속하려면 적절한 권한이 있는 Xbox Live 게이머 프로필에 로그인해야 합니다.
+ONLINE_MARKETPLACE_NEWCONTENT|All	* 새 콘텐츠 이용 가능
+GEN_PCPRESSSTARTFE|All	키보드 키나 컨트롤러 버튼을 눌러 입력 장치를 선택하세요
+GEN_PRESENT|All	존재함
+GEN_PROGRESS|All	진행도: %.1f%%
+CUSTOMISER_USECHARACTER|All	현재 캐릭터 사용
+GEN_RETRY|All	다시 시도
+GEN_SAVEGAME|All	게임 저장
+GEN_SELECT|All	선택
+GEN_SLOT|All	프로필
+GEN_TIMEPLAYED|All	플레이 시간: %s
+GEN_VIBRATION|All	진동
+STORY_COMPLETE|All	스토리 완료
+GEN_YES|All	예
+HIGHSCORE|All	최고 점수
+HIGHSCORE_NEW|All	새 최고 점수
+HIGHSCORE_NO_NEW|All	최고 점수 갱신 없음
+HOST_SETTINGUP_GAME|All	호스트가 게임을 설정하는 중입니다
+SAVESWITCH_SAVEANDEXIT_INFO|All	진행 상황을 저장하고 타이틀 화면으로 돌아갑니다. 스테이지를 다시 불러오면 이 체크포인트부터 이어할 수 있습니다.
+INVITATION|All	초대
+INVITE_DATA_LOSS_WARNING|All	이 초대를 수락하면 저장되지 않은 데이터가 사라집니다. 계속하시겠습니까?
+VIEW_MAP|All	지도 보기
+INVITE_TO_PLAY|All	LEGO® MARVEL Super Heroes 게임에 초대되었습니다
+SUBTITLES|All	자막
+LEADERBOARD|All	리더보드
+LEADERBOARD_BEST_TIMES|All	최고 기록
+LEADERBOARD_GAMERTAG|All	플레이어
+LEADERBOARD_RANK|All	순위
+LEADERBOARD_SCORE|All	점수
+REPLAYBONUS|All	보너스 스테이지 다시 플레이
+LEGO_BUILDER|All	레고 빌더
+LEVEL_COMPLETE|All	스테이지 완료
+LEVEL_PROGRESS_LOST|All	이 스테이지의 모든 진행 상황이 사라집니다!
+LOAD|All	불러오기
+LOAD_GAME|All	불러오기
+LOADING|All	불러오는 중
+LOCKED|All	잠김
+MIDTRO|All	중간 영상
+MINIKIT|All	미니키트
+MISSION_COMPLETE|All	미션 완료
+MISSIONS|All	현상금 사냥꾼 미션
+MODE|All	모드
+MUSIC|All	음악
+MUSIC_VOLUME|All	음악 볼륨
+PS3_SPACENEEDED_FILE|All	%s 파일을 저장하려면 %dKB의 저장 공간이 필요합니다. 그대로 진행하면 %s이(가) 저장되지 않습니다.
+NETWORK_ERROR|All	네트워크 오류가 발생했습니다.
+NETWORK_NO_GAMES_FOUND|All	찾은 게임 없음
+DLC_LOAD_FAIL|All	%s: 불러오기에 실패했습니다. 콘텐츠를 다시 다운로드하거나 삭제해 주세요.
+PLAYGO_INSTALL_PROGRESS|All	이 구역은 아직 이용할 수 없습니다. 설치 진행률: %d%%
+MENU_HELP|All	도움말
+NETWORK_SYNCING|All	플레이어 대기 중
+UPGRADES|All	업그레이드
+NETWORKING_ANY|All	무관
+EXTRAS_FINDERS|All	감지기
+NETWORKING_ANYONE_JOIN|All	누구나 참여 가능
+BONUS|All	보너스
+NETWORKING_AVAILABLE_GAMES|All	참여 가능한 게임
+OPTIONS_VISUAL|All	화면 옵션
+OPTIONS_AUDIO|All	오디오 옵션
+NETWORKING_CONNECTED|All	연결됨
+OPTIONS_GAMEPLAY|All	게임플레이 옵션
+NETWORKING_CONNECTED_CAN_INVITE|All	연결되었습니다. 다른 플레이어를 초대할 수 있습니다.
+NETWORKING_CONNECTED_CAN_JOIN|All	연결되었습니다. 이제 참여할 수 있습니다...
+DEMO_UNLOCKFREEPLAY|All	프리 플레이를 잠금 해제하려면 스토리 모드를 완료하세요.
+ALL_PROGRESS_LOST|All	마지막 저장 이후의 진행 상황이 사라집니다!
+NETWORKING_CONNECTED_TO|All	연결 대상
+NETWORKING_CONNECTING|All	연결 중
+NETWORKING_CONNECTION_FAILED|All	연결 실패
+OK_ACCEPTPROMPT|All	확인 [[accept]]
+CANCEL_BACKPROMPT|All	취소 [[back]]
+NETWORKING_CONTENT_BLOCKED|All	현재 프로필 설정에서 다른 사용자의 사용자 지정 콘텐츠 보기가 제한되어 게임에서 제외되었습니다. 타이틀 화면으로 돌아갑니다.
+NETWORKING_DISCONNECTED|All	Xbox Live 연결이 끊어졌습니다. 타이틀 화면으로 돌아갑니다.
+QUIT|All	게임 종료
+QUIT_GAME|All	게임을 종료하시겠습니까?
+NETWORKING_DISCONNECTED_AND_BLOCKED|All	게임과의 연결이 끊어졌으며 재참여가 차단되었습니다.
+RANDOM|All	무작위
+READY|All	준비...
+NETWORKING_GAME_QUITTING|All	게임을 종료합니다
+REPLAY_BONUS|All	보너스 스테이지 다시 플레이
+MAC_PATCH|All	[GAMETITLE]이(가) 설치된 경로를 선택하세요:
+NETWORKING_GAMEFULL|All	연결에 실패했습니다. 방이 가득 찼습니다.
+REPLAY_STORY|All	스토리 다시 플레이
+HINTS|All	힌트
+RESTART|All	다시 시작
+DYNAMIC|All	동적
+NETWORKING_GAMERCARD|All	게이머 카드
+RESTART_DEMO|All	데모 다시 시작
+NETWORKING_HOST_GONE|All	게임과의 연결이 끊어졌습니다. 타이틀 화면으로 돌아갑니다.
+RESTART_DEMO_QM|All	데모를 다시 시작하시겠습니까?
+NETWORKING_HOST_LEFT|All	%s님의 게임과 연결이 끊어졌습니다
+RESTART_LEVEL|All	스테이지를 다시 시작하시겠습니까?
+NETWORKING_IN_THE_HUB|All	허브에 있음
+RESUME|All	계속하기
+RETRY|All	다시 시도
+NETWORKING_INVITE_FRIEND|All	친구 초대
+RETURN_TO_TITLE_SCREEN|All	타이틀 화면으로 돌아갑니다.
+NETWORKING_INVITE_ONLY|All	초대 전용
+RICHPRESENCE_IDLE|All	대기 중
+NETWORKING_INVITE_PARTY|All	파티 초대 보내기
+SAVE|All	저장
+PLAY_TRAILER|All	트레일러 재생
+SAVE_AND_EXIT|All	저장 후 나가기
+NETWORKING_INVITED_TO_PLAY|All	님이 LEGO® MARVEL Super Heroes 게임에 초대했습니다
+SAVE_GAME|All	게임 저장
+NETWORKING_KICK_PLAYER|All	다른 플레이어 추방
+SAVE_GAME_NUM|All	게임 %d
+NETWORKING_LOGGED_OUT_PROFILE|All	프로필에 로그인되어 있지 않음
+SAVE_GAME_SLOT_NUM|All	슬롯 %d
+SCREEN_ADJUST|All	화면 조정
+NETWORKING_LOGGED_OUT_PROFILE_LIVE|All	라이브 프로필에 로그인되어 있지 않음
+SCREEN_BRIGHTNESS|All	밝기
+SCREEN_LR|All	화면 좌우 위치
+NETWORKING_NO_FRIENDS|All	현재 온라인 중인 친구가 없습니다.
+SCREEN_MOTIONBLUR|All	모션 블러
+NETWORKING_NO_GAMES|All	게임 없음
+SCREEN_UD|All	화면 상하 위치
+SCREEN_VSYNC|All	화면 수직 동기화
+NETWORKING_NO_INTERNET_CONNECTION|All	인터넷에 연결되어 있지 않음
+SEARCHING_FOR_SAVED_GAMES|All	저장된 게임을 찾는 중...
+NETWORKING_PLAYER_DISCONNECTED|All	연결 끊김
+SELECT|All	선택
+NETWORKING_PLAYER_JOINED|All	%s님이 게임에 참여했습니다
+SELECT_CROSS|All	선택 [[cross]]
+FE_SELECTLEVEL|All	스테이지 선택
+NETWORKING_PLAYER_KICK|All	게임에서 추방되었습니다.
+SELECT_CROSS_TO_CONTINUE|All	계속하려면 [[JUMP]] 키를 누르세요
+SELECT_LEFT_RIGHT|All	[[padleft]] 선택 [[padright]]
+NETWORKING_PLAYER_LEFT|All	%s님이 게임에서 나갔습니다
+SELECTED|All	선택됨
+SELECTING|All	선택 중
+NETWORKING_QUICKPLAY|All	빠른 플레이
+SERVERLIST_AVAILABLE_GAMES|All	참여 가능한 게임
+SPLIT_GAMECONTROLLED|All	동적 분할
+NETWORKING_REMOVE_2ND_PLAYER|All	플레이어 2를 제외합니다. 게임 연결이 끊어지는데 계속하시겠습니까?
+SERVERLIST_GOOD|All	좋음
+SPLIT_HORIZONTAL|All	가로 고정
+SERVERLIST_OK|All	보통
+SPLIT_MODETITLE|All	화면 분할 모드
+BACK_BACKPROMPT|All	뒤로 [[back]]
+NETWORKING_SEARCH_AREA|All	구역 검색
+SERVERLIST_POOR|All	나쁨
+SPLIT_VERTICAL|All	세로 고정
+SELECT_SELECTPROMPT|All	선택 [[accept]]
+NETWORKING_SEARCH_EPISODE|All	에피소드 검색
+SERVERLIST_RATING|All	평가
+NETWORKING_SEARCH_FOR_GAMES|All	게임 검색
+SERVERLIST_REFRESH|All	[[TRIANGLE]] 새로 고침
+CONTROLLER_INSERT_WII|All	Wii 리모컨 연결
+NETWORKING_SEARCH_GAME|All	게임 검색
+SHIELD_TOKEN|All	문장
+PRESS_START_SHORT_WII|All	시작하려면 [[START]] 버튼을 누르세요
+NETWORKING_SEARCH_MODE|All	모드 검색
+SKIP|All	건너뛰기
+NETWORKING_SEARCH_REFRESH|All	검색 새로 고침
+SOUND|All	사운드
+LEADERBOARD_FETCHING|All	리더보드 정보를 불러오는 중
+NETWORKING_SYNCING|All	플레이어 대기 중
+SOUND_MONO|All	모노
+SHOW_ALL|All	모두 표시
+NETWORKING_VIEW_INVITES|All	내 게임 초대 보기
+SOUND_STEREO|All	스테레오
+SHOW_FRIENDS|All	친구만 표시
+SOUND_SURROUND|All	서라운드 사운드
+NETWORKING_WAIT_TILL_READY|All	이 기호가 표시되면 다른 플레이어를 기다리는 중입니다
+SOUND_VOLUME|All	효과음 볼륨
+START_DEMO|All	데모 시작
+STORAGE_DEVICE|All	저장 장치 선택
+STOREPROGRESS_EXIT|All	진행 상황 저장 후 나가기
+STORY|All	스토리
+NEW_GAME|All	새 게임
+STORY_CLIPS|All	스토리 영상
+NEXT_CHAPTER_LOCKED|All	다음 챕터 잠김
+STORY_PROGRESS_LOST|All	모든 스토리 진행 상황이 사라집니다!
+NO|All	아니오
+STRANGER|All	커스텀
+NO_SPACE|All	공간 부족
+STUD_TOTAL|All	총 스터드
+OFF|All	꺼짐
+OK|All	확인
+STUDS|All	스터드
+ON|All	켜짐
+OPTIONS|All	옵션
+SUPERSTORY|All	슈퍼 스토리
+OUT_OF_TIME|All	시간 초과
+SUPERSTORY_COMPLETE|All	슈퍼 스토리 완료
+OUTRO|All	엔딩 영상
+SUPERSTORY_UNLOCKED|All	슈퍼 스토리 잠금 해제
+TRUEVILLAIN|All	트루 어드벤처러
+PAUSED|All	일시정지
+SWAP|All	교체
+GEN_FAILEDTOLOAD|All	불러오기에 실패했습니다.
+360_NO_PROFILE_LOADING|All	활성화된 게이머 프로필이 없습니다. 프로필을 선택하기 전에는 게임을 불러올 수 없습니다.
+TARGET|All	목표
+GEN_FAILEDTOSAVE|All	저장에 실패했습니다.
+360_NO_PROFILE_SAVING|All	활성화된 게이머 프로필이 없습니다. 프로필을 선택하지 않으면 저장과 도전 과제가 비활성화됩니다.
+TEST|All	TEST ''
+TEXTCRAWL_DEFAULT|All	Text Crawl Text Crawl Text Crawl Text Crawl Text Crawl Text Crawl Text Crawl Text Crawl Text Crawl Text Crawl Text Crawl Text Crawl Text Crawl Text Crawl Text Crawl Text Crawl Text Crawl Text Crawl Text Crawl Text Crawl Text Crawl
+GEN_GAMELOADING|All	불러오는 중...
+TIME|All	시간
+GEN_GAMESAVING|All	저장하는 중...
+TT|All	TT
+UNLOCK|All	잠금 해제
+UNLOCKED|All	잠금 해제됨
+USE_AUTO_NAME|All	자동 이름 사용
+USE_EDIT_NAME|All	편집한 이름 사용
+VIBRATION|All	진동
+VIEW_INVITATIONS|All	초대 보기
+VIEWTRAILER|All	트레일러 보기
+LANGUAGE_NAME|All	한국어
+WANT_TO_SAVE|All	게임을 저장하시겠습니까, 아니면 저장하지 않고 플레이하시겠습니까?
+WIDESCREEN|All	와이드스크린
+ACCEPT|All	수락
+ADJUST_LR|All	조절 [[padleft]]/[[padright]]
+ALL_MINIKITS_BUILT|All	모든 미니키트 조립 완료
+ALL_STUDS_COLLECTED|All	모든 스터드 수집 완료
+ARCADE_LEVELLOCKED|All	아케이드 스테이지 잠김
+ARCADE_MODE_BATTLE|All	배틀 모드
+ARCADE_MODE_COLLECT|All	수집 모드
+ARCADE_MODE_DUEL|All	결투 모드
+ARCADE_NAME|All	이름 (아케이드)
+ARCADE_NAME_SHORT|All	이름 (아케이드)
+BUTTON_TEST_1|All	X [[cross]] O [[circle]] □ [[square]] △ [[triangle]] Start [[start]] Select [[select]]
+ARCADE_NEED2PLAYERS|All	플레이어 2명 필요
+BUTTON_TEST_2|All	L1 [[L1]] R1 [[R1]] L2 [[L2]] R2 [[R2]] L3 [[L3]] R3 [[R3]]
+ARCADE_NOTENOUGHCHARACTERS|All	아케이드 캐릭터 부족
+BUTTON_TEST_3|All	아래 [[PADDOWN]] 위 [[PADUP]] 왼쪽 [[PADLEFT]] 오른쪽 [[PADRIGHT]] 왼쪽 스틱 [[LSTICK]] 오른쪽 스틱 [[RSTICK]]
+ARCADE_NOWIN|All	아케이드 승리 없음
+ARCADE_OPPONENTWIN|All	상대방 아케이드 승리
+ARCADE_RESETSCORES|All	아케이드 점수 초기화
+LANGUAGE|All	언어
+ASSIGN_CONTROLLER|All	컨트롤러 할당
+ATTRACT_MOVIE|All	데모 영상
+AUDIO|All	오디오
+CAFE_LANG_CHANGE|All	언어 변경 사항은 Wii U 메뉴에서 게임을 다시 실행할 때 적용됩니다.
+AUDIO_VOLUME|All	오디오 볼륨
+AVAILABLE_TO_BUY|All	구매 가능
+BACK|All	뒤로
+BACK_CIRCLE|All	뒤로 [[circle]]
+BESTTIME|All	최고 기록
+BESTTIME_NEW|All	최고 기록 경신
+BESTTIME_NO_NEW|All	최고 기록 경신 없음
+AUTOSAVE_WARNING|All	화면에 이 아이콘이 표시되는 동안에는 전원을 끄지 마세요.
+BUILDLEVEL|All	스테이지 조립
+MAC_LOPT_SHORT|All	좌 Opt
+GAMENAME|All	LEGO® MARVEL Super Heroes
+AUTOSAVE_ENABLED|All	이제 게임 %i에 자동 저장됩니다.
+MAC_ROPT_SHORT|All	우 Opt
+CANCEL|All	취소
+MAC_LCMD_SHORT|All	좌 Cmd
+CANCEL_CIRCLE|All	취소 [[CIRCLE]]
+MAC_RCMD_SHORT|All	우 Cmd
+CANCEL_LOAD|All	불러오기 취소
+MAC_FUNCTION_SHORT|All	Fn
+INVERT_CAMERA_Y_AXIS|All	카메라 반전
