@@ -1057,11 +1057,13 @@ namespace LmshPatcher
                 int embFontLen = EmbeddedAssets.HasEmbeddedFont() ? EmbeddedAssets.GetEmbeddedFontBytes().Length : 0;
                 string embOfl = EmbeddedAssets.GetEmbeddedFontLicense();
                 int embOflLen = string.IsNullOrEmpty(embOfl) ? 0 : embOfl.Length;
+                string embCc = EmbeddedAssets.GetEmbeddedTranslationLicense();
+                int embCcLen = string.IsNullOrEmpty(embCc) ? 0 : embCc.Length;
                 string report = string.Format(
-                    "App=LMSH_Translation_Editor\r\nVersion={0}\r\nConfig={1}\r\nSystemDarkMode={2}\r\nGameDir={3}\r\nDataDir={4}\r\nOrigCsvEntries={5}\r\nTsvEntries={6}\r\nCreditEntries={7}\r\nEmbeddedProxyDllBytes={8}\r\nEmbeddedFontBytes={9}\r\nEmbeddedOflLicenseChars={10}\r\n",
-                    PatchService.AppVersion, PatchService.BuildConfigLabel, ThemeHelper.IsSystemDarkMode(), gameDir, dataDir, origCount, tsvMap.Count, crMap != null ? crMap.Count : 0, embDllLen, embFontLen, embOflLen);
+                    "App=LMSH_Translation_Editor\r\nVersion={0}\r\nConfig={1}\r\nSystemDarkMode={2}\r\nGameDir={3}\r\nDataDir={4}\r\nOrigCsvEntries={5}\r\nTsvEntries={6}\r\nCreditEntries={7}\r\nEmbeddedProxyDllBytes={8}\r\nEmbeddedFontBytes={9}\r\nEmbeddedOflLicenseChars={10}\r\nEmbeddedCcLicenseChars={11}\r\n",
+                    PatchService.AppVersion, PatchService.BuildConfigLabel, ThemeHelper.IsSystemDarkMode(), gameDir, dataDir, origCount, tsvMap.Count, crMap != null ? crMap.Count : 0, embDllLen, embFontLen, embOflLen, embCcLen);
                 if (args.Length > 1) File.WriteAllText(args[1], report, Encoding.UTF8);
-                return (origCount > 3000 && tsvMap.Count == 3702 && crMap != null && crMap.Count > 100 && embDllLen > 10000 && embFontLen > 1000000 && embOflLen > 1000) ? 0 : 2;
+                return (origCount > 3000 && tsvMap.Count == 3702 && crMap != null && crMap.Count > 100 && embDllLen > 10000 && embFontLen > 1000000 && embOflLen > 1000 && embCcLen > 10000) ? 0 : 2;
             }
 
             Application.EnableVisualStyles();

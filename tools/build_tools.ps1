@@ -36,8 +36,8 @@ $cfgFlags = if ($Configuration -eq "Debug") {
 
 # Build embedded resource flags for true single-EXE distribution:
 # - Own XAPOFX1_5.dll (MPL-2.0)
-# - 2-column Korean TSVs, credits titles, glossary (MPL-2.0)
-# - Noto Sans KR Black TTF + SIL OFL 1.1 license text + MPL-2.0 LICENSE
+# - 2-column Korean TSVs, credits titles, glossary (CC BY-NC-SA 4.0)
+# - Noto Sans KR Black TTF + SIL OFL 1.1 license text + CC BY-NC-SA 4.0 + MPL-2.0 LICENSE
 $resFlags = @()
 $proxyDll = Join-Path $appOutDir "XAPOFX1_5.dll"
 if (-not (Test-Path $proxyDll)) {
@@ -56,6 +56,12 @@ if (-not (Test-Path $oflTxt)) {
     throw "Font OFL license not found at $oflTxt"
 }
 $resFlags += "/resource:$oflTxt,LMSH.OFL-NotoSansKR.txt"
+
+$ccTxt = Join-Path $root "licenses\CC-BY-NC-SA-4.0.txt"
+if (-not (Test-Path $ccTxt)) {
+    throw "Translation CC license not found at $ccTxt"
+}
+$resFlags += "/resource:$ccTxt,LMSH.CC-BY-NC-SA-4.0.txt"
 
 $appLicense = Join-Path $root "LICENSE"
 if (Test-Path $appLicense) {

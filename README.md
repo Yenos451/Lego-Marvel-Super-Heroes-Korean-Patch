@@ -1,8 +1,9 @@
 # LEGO Marvel Super Heroes 한국어 패치 (Korean Patch)
 
-[![Latest Release](https://img.shields.io/github/v/release/Yenos451/Lego-Marvel-Super-Heroes-Korean-Patch?label=%EC%B5%9C%EC%8B%A0%20%EB%A6%B4%EB%A6%AC%EC%A6%88&color=2563eb)](https://github.com/Yenos451/Lego-Marvel-Super-Heroes-Korean-Patch/releases/latest)
-[![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg)](LICENSE)
-[![Font License: SIL OFL 1.1](https://img.shields.io/badge/Font_License-OFL_1.1-blue.svg)](licenses/OFL-NotoSansKR.txt)
+[![Latest Release](https://img.shields.io/github/v/release/Yenos451/Lego-Marvel-Super-Heroes-Korean-Patch?label=%EC%B5%9C%EC%8B%A0%20%EB%A6%B4%EB%A6%AC%EC%A6%88&color=2563EB)](https://github.com/Yenos451/Lego-Marvel-Super-Heroes-Korean-Patch/releases/latest)
+[![Code License: MPL 2.0](https://img.shields.io/badge/Code-MPL_2.0-0E7490)](LICENSE)
+[![Translation License: CC BY-NC-SA 4.0](https://img.shields.io/badge/Translation-CC_BY--NC--SA_4.0-047857)](licenses/CC-BY-NC-SA-4.0.txt)
+[![Font License: SIL OFL 1.1](https://img.shields.io/badge/Font-SIL_OFL_1.1-B45309)](licenses/OFL-NotoSansKR.txt)
 
 > **바로 다운로드 (최신 릴리즈)**  
 > - **릴리즈 페이지 이동**: [최신 버전 다운로드 (Releases)](https://github.com/Yenos451/Lego-Marvel-Super-Heroes-Korean-Patch/releases/latest)  
@@ -89,7 +90,9 @@ Steam 정품 **LEGO® Marvel Super Heroes**를 위한 비파괴(Non-Destructive)
 
 ## 저작권 및 라이센스
 
-- **프로젝트 코드·도구·번역 데이터**: 본 리포지토리의 소스 코드, 패치 도구, 아이콘 및 한국어 번역 데이터는 **Mozilla Public License 2.0 (MPL-2.0)** 라이센스를 따릅니다. 자세한 내용은 [LICENSE](LICENSE)를 참고하세요.
-- **내장 한글 폰트 (`Noto Sans KR Black`)**: 본 프로젝트 및 단일 실행 파일에는 Google Fonts 배포판 `Noto Sans KR Black` (`tools/assets/fonts/NotoSansKR-Black.ttf`, Copyright 2014-2021 Adobe)이 포함되어 있으며, **SIL Open Font License 1.1 (OFL-1.1)** 라이센스를 따릅니다. 전문은 [licenses/OFL-NotoSansKR.txt](licenses/OFL-NotoSansKR.txt) 및 패처·에디터 내 **`라이선스 정보`** 창에서 확인할 수 있습니다.
+- **소스 코드·패치 도구·아이콘 (`loader/`, `tools/`)**: **Mozilla Public License 2.0 (MPL-2.0)** 라이센스를 따릅니다. 자세한 내용은 [LICENSE](LICENSE)를 참고하세요.
+- **한국어 번역 데이터 및 용어집 (`data/`)**: `data/translations/*.tsv`, `data/credits_titles.tsv`, `data/glossary.md`를 포함한 모든 한국어 번역 데이터는 **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)** 라이센스를 따릅니다. (저작자 표시 · 비영리 · 동일조건변경허락 — 전문: [licenses/CC-BY-NC-SA-4.0.txt](licenses/CC-BY-NC-SA-4.0.txt))
+- **내장 한글 폰트 (`Noto Sans KR Black`)**: 본 프로젝트 및 단일 실행 파일에는 Google Fonts 배포판 `Noto Sans KR Black` (`tools/assets/fonts/NotoSansKR-Black.ttf`, Copyright 2014-2021 Adobe)이 포함되어 있으며, **SIL Open Font License 1.1 (OFL-1.1)** 라이센스를 따릅니다. (전문: [licenses/OFL-NotoSansKR.txt](licenses/OFL-NotoSansKR.txt))
+- 위 세 가지 라이센스 전문은 패처·에디터 실행 파일 내 **`라이선스 정보`** 창에서도 직접 확인할 수 있습니다.
 - **저작권 준수 원칙**: 본 리포지토리 및 릴리즈 실행 파일에는 원본 게임의 실행 파일, 아카이브(`.DAT`), 원본 폰트/텍스처 에셋, 원본 영어 대본 전문이 일절 포함되지 않습니다. 모든 패치 파일은 사용자가 합법적으로 보유한 정품 게임 파일에서 로컬로 생성됩니다.
 - `LEGO®`, `MARVEL`, `LEGO Marvel Super Heroes` 및 관련 상표권·저작권은 각 권리자(TT Games, Warner Bros. Interactive Entertainment, The LEGO Group, Marvel Entertainment)에 귀속됩니다.

@@ -603,14 +603,16 @@ namespace LmshPatcher
                 int embFontLen = hasEmbFont ? EmbeddedAssets.GetEmbeddedFontBytes().Length : 0;
                 string embOfl = EmbeddedAssets.GetEmbeddedFontLicense();
                 int embOflLen = string.IsNullOrEmpty(embOfl) ? 0 : embOfl.Length;
+                string embCc = EmbeddedAssets.GetEmbeddedTranslationLicense();
+                int embCcLen = string.IsNullOrEmpty(embCc) ? 0 : embCc.Length;
                 string report = string.Format(
-                    "App=LMSH_Korean_Patcher\r\nVersion={0}\r\nConfig={1}\r\nSystemDarkMode={2}\r\nGameDir={3}\r\nDataDir={4}\r\nProxyDll={5}\r\nEmbeddedTsvCount={6}\r\nEmbeddedProxyDllBytes={7}\r\nEmbeddedFontBytes={8}\r\nEmbeddedOflLicenseChars={9}\r\n",
-                    PatchService.AppVersion, PatchService.BuildConfigLabel, ThemeHelper.IsSystemDarkMode(), gameDir, dataDir, dllPath, embTsvCount, embDllLen, embFontLen, embOflLen);
+                    "App=LMSH_Korean_Patcher\r\nVersion={0}\r\nConfig={1}\r\nSystemDarkMode={2}\r\nGameDir={3}\r\nDataDir={4}\r\nProxyDll={5}\r\nEmbeddedTsvCount={6}\r\nEmbeddedProxyDllBytes={7}\r\nEmbeddedFontBytes={8}\r\nEmbeddedOflLicenseChars={9}\r\nEmbeddedCcLicenseChars={10}\r\n",
+                    PatchService.AppVersion, PatchService.BuildConfigLabel, ThemeHelper.IsSystemDarkMode(), gameDir, dataDir, dllPath, embTsvCount, embDllLen, embFontLen, embOflLen, embCcLen);
                 if (args.Length > 1) File.WriteAllText(args[1], report, System.Text.Encoding.UTF8);
                 bool ok = !string.IsNullOrEmpty(gameDir) &&
                           (!string.IsNullOrEmpty(dataDir) || embTsvCount == 3702) &&
                           (!string.IsNullOrEmpty(dllPath) || embDllLen > 10000) &&
-                          embFontLen > 1000000 && embOflLen > 1000;
+                          embFontLen > 1000000 && embOflLen > 1000 && embCcLen > 10000;
                 return ok ? 0 : 2;
             }
 

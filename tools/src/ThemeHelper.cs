@@ -250,22 +250,26 @@ namespace LmshPatcher
 
         public static void ShowLicenseDialog(Form owner, ThemePalette p)
         {
-            string oflText = EmbeddedAssets.GetEmbeddedFontLicense();
-            if (string.IsNullOrEmpty(oflText))
-                oflText = "Noto Sans KR — SIL Open Font License 1.1 (https://scripts.sil.org/OFL)";
-
             string mplText = EmbeddedAssets.GetEmbeddedAppLicense();
             if (string.IsNullOrEmpty(mplText))
                 mplText = "Mozilla Public License Version 2.0 (https://www.mozilla.org/en-US/MPL/2.0/)";
 
+            string ccText = EmbeddedAssets.GetEmbeddedTranslationLicense();
+            if (string.IsNullOrEmpty(ccText))
+                ccText = "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (https://creativecommons.org/licenses/by-nc-sa/4.0/)";
+
+            string oflText = EmbeddedAssets.GetEmbeddedFontLicense();
+            if (string.IsNullOrEmpty(oflText))
+                oflText = "Noto Sans KR — SIL Open Font License 1.1 (https://scripts.sil.org/OFL)";
+
             using (var dlg = new Form())
             {
-                dlg.Text = "라이선스 정보 (MPL-2.0 · Noto Sans KR SIL OFL 1.1)";
+                dlg.Text = "라이선스 정보 (MPL-2.0 · CC BY-NC-SA 4.0 · SIL OFL 1.1)";
                 dlg.StartPosition = FormStartPosition.CenterParent;
                 dlg.Font = new Font("맑은 고딕", 9.2f);
                 dlg.BackColor = p.WindowBg;
                 dlg.ForeColor = p.TextPrimary;
-                ApplyInitialWindowSize(dlg, 820, 620, 640, 480);
+                ApplyInitialWindowSize(dlg, 860, 640, 680, 480);
                 ApplyAppIcon(dlg);
                 dlg.HandleCreated += (s, e) => ApplyTitleBarTheme(dlg, p.IsDark);
 
@@ -277,56 +281,40 @@ namespace LmshPatcher
                     Padding = new Padding(14, 10, 14, 6),
                     BackColor = p.HeaderBg,
                     ForeColor = p.HeaderText,
-                    Font = new Font("맑은 고딕", 9.3f),
-                    Text = "본 프로그램 및 한국어 번역 데이터: MPL-2.0  |  내장 한글 폰트 (Noto Sans KR Black): SIL Open Font License 1.1"
+                    Font = new Font("맑은 고딕", 9.1f),
+                    Text = "코드·도구: MPL-2.0  |  한국어 번역 데이터: CC BY-NC-SA 4.0  |  내장 폰트 (Noto Sans KR Black): SIL OFL 1.1"
                 };
 
                 var tabs = new TabControl { Dock = DockStyle.Fill, Padding = new Point(12, 6) };
 
-                var tabOfl = new TabPage("폰트 라이선스 — Noto Sans KR (SIL OFL 1.1)")
+                Func<string, string, TabPage> makeTab = (title, body) =>
                 {
-                    BackColor = p.WindowBg,
-                    ForeColor = p.TextPrimary,
-                    Padding = new Padding(8)
+                    var page = new TabPage(title)
+                    {
+                        BackColor = p.WindowBg,
+                        ForeColor = p.TextPrimary,
+                        Padding = new Padding(8)
+                    };
+                    var tb = new TextBox
+                    {
+                        Dock = DockStyle.Fill,
+                        Multiline = true,
+                        ReadOnly = true,
+                        ScrollBars = ScrollBars.Vertical,
+                        WordWrap = true,
+                        BorderStyle = BorderStyle.FixedSingle,
+                        Font = new Font("Consolas", 9.0f),
+                        BackColor = p.InputBg,
+                        ForeColor = p.TextPrimary,
+                        Text = body.Replace("\r\n", "\n").Replace("\n", "\r\n")
+                    };
+                    page.Controls.Add(tb);
+                    return page;
                 };
-                var txtOfl = new TextBox
-                {
-                    Dock = DockStyle.Fill,
-                    Multiline = true,
-                    ReadOnly = true,
-                    ScrollBars = ScrollBars.Vertical,
-                    WordWrap = true,
-                    BorderStyle = BorderStyle.FixedSingle,
-                    Font = new Font("Consolas", 9.2f),
-                    BackColor = p.InputBg,
-                    ForeColor = p.TextPrimary,
-                    Text = oflText.Replace("\r\n", "\n").Replace("\n", "\r\n")
-                };
-                tabOfl.Controls.Add(txtOfl);
 
-                var tabMpl = new TabPage("프로젝트 라이선스 — MPL-2.0")
-                {
-                    BackColor = p.WindowBg,
-                    ForeColor = p.TextPrimary,
-                    Padding = new Padding(8)
-                };
-                var txtMpl = new TextBox
-                {
-                    Dock = DockStyle.Fill,
-                    Multiline = true,
-                    ReadOnly = true,
-                    ScrollBars = ScrollBars.Vertical,
-                    WordWrap = true,
-                    BorderStyle = BorderStyle.FixedSingle,
-                    Font = new Font("Consolas", 9.0f),
-                    BackColor = p.InputBg,
-                    ForeColor = p.TextPrimary,
-                    Text = mplText.Replace("\r\n", "\n").Replace("\n", "\r\n")
-                };
-                tabMpl.Controls.Add(txtMpl);
-
-                tabs.TabPages.Add(tabOfl);
-                tabs.TabPages.Add(tabMpl);
+                tabs.TabPages.Add(makeTab("코드·도구 (MPL-2.0)", mplText));
+                tabs.TabPages.Add(makeTab("번역 데이터 (CC BY-NC-SA 4.0)", ccText));
+                tabs.TabPages.Add(makeTab("내장 폰트 (SIL OFL 1.1)", oflText));
 
                 var pnlBottom = new FlowLayoutPanel
                 {

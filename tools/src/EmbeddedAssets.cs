@@ -11,6 +11,7 @@ namespace LmshPatcher
         public const string ResProxyDll = "LMSH.XAPOFX1_5.dll";
         public const string ResFontTtf = "LMSH.NotoSansKR-Black.ttf";
         public const string ResFontLicense = "LMSH.OFL-NotoSansKR.txt";
+        public const string ResTranslationLicense = "LMSH.CC-BY-NC-SA-4.0.txt";
         public const string ResAppLicense = "LMSH.LICENSE.txt";
         public const string ResCredits = "LMSH.credits_titles.tsv";
         public const string ResGlossary = "LMSH.glossary.md";
@@ -69,6 +70,11 @@ namespace LmshPatcher
         public static string GetEmbeddedFontLicense()
         {
             return ReadResourceText(ResFontLicense);
+        }
+
+        public static string GetEmbeddedTranslationLicense()
+        {
+            return ReadResourceText(ResTranslationLicense);
         }
 
         public static string GetEmbeddedAppLicense()
